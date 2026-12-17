@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#b2d5e5; --bg-mid:#c4dff0; --bg-card:#f0f7fb; --bg-card2:#e4f2fb;
+  --bg-app:linear-gradient(160deg,#b2d5e5 0%,#c4dff0 45%,#d8edf7 100%);
+  --border:rgba(26,74,110,.1); --border-glow:rgba(26,74,110,.4);
+  --accent:#1a4a6e; --accent2:#2a6496; --accent3:#c0392b; --accent4:#1a8a4a; --accent5:#d4820a; --gold:#c9962a;
+  --text-1:#0d2a3e; --text-2:#1a4a6e; --text-3:#4a7a9e;
+  --glass:rgba(178,213,229,.52); --glass-strong:rgba(196,223,240,.72); --glass-thin:rgba(178,213,229,.32);
+  --glass-border:rgba(255,255,255,.82); --glass-border-soft:rgba(255,255,255,.55); --glass-tint:rgba(26,74,110,.06);
+  --grad-prime:linear-gradient(135deg,#1a4a6e 0%,#2a6496 55%,#3a84c0 100%);
+  --grad-card:linear-gradient(145deg,rgba(255,255,255,.88),rgba(196,223,240,.65));
+  --grad-glow:linear-gradient(135deg,rgba(26,74,110,.12) 0%,rgba(42,100,150,.08) 100%);
+  --grad-green:linear-gradient(135deg,#1a8a4a,#0ab87c); --grad-red:linear-gradient(135deg,#e05044,#c0392b); --grad-gold:linear-gradient(135deg,#d4820a,#b86a00);
+  --shadow:0 8px 32px rgba(26,74,110,.14); --shadow-soft:0 4px 20px rgba(26,74,110,.10);
+  --shadow-lg:0 24px 70px rgba(26,74,110,.22); --shadow-glow:0 8px 32px rgba(26,74,110,.22);
+  --shadow-inset:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(26,74,110,.05),inset 1px 0 1px rgba(255,255,255,.55),inset -1px 0 1px rgba(255,255,255,.55);
+  --blur:28px; --blur-strong:40px; --radius:0; --radius-sm:14px; --radius-xs:10px;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter',system-ui,sans-serif;
+  --font-head:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94); --ease-bounce:cubic-bezier(.34,1.56,.64,1); --ease-spring:cubic-bezier(.175,.885,.32,1.275);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg-deep);color:var(--text-1);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;zoom:90%}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:var(--bg-app)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(ellipse 55% 48% at 10% 8%,rgba(26,74,110,.18) 0%,transparent 60%),
+  radial-gradient(ellipse 45% 52% at 90% 92%,rgba(42,100,150,.16) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 40% at 82% 10%,rgba(58,132,192,.12) 0%,transparent 55%),
+  radial-gradient(ellipse 48% 44% at 15% 88%,rgba(178,213,229,.3) 0%,transparent 55%);
+}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(15,23,42,.18);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.login-wrap{position:relative;z-index:1;width:100%;max-width:460px;padding:24px}
+.login-logo{text-align:center;margin-bottom:30px}
+.login-logo .brand{font-family:var(--font-head);font-size:2.6rem;font-weight:800;background:var(--grad-prime);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
+.login-logo .sub{font-size:.74rem;color:var(--text-3);letter-spacing:3px;text-transform:uppercase;margin-top:6px;font-weight:600}
+.login-card{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);-webkit-backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:28px;padding:48px 44px;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative;overflow:hidden}
+.login-card::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
+.login-card h2{font-family:var(--font-head);font-size:1.7rem;font-weight:700;color:var(--text-1);margin-bottom:6px;letter-spacing:-.02em}
+.login-card .role-hint{font-size:.85rem;color:var(--text-3);margin-bottom:24px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase}
+.form-group input,.form-group select{width:100%;background:rgba(255,255,255,.6);border:1px solid rgba(15,23,42,.1);border-radius:var(--radius-sm);padding:14px 16px;color:var(--text-1);font-family:var(--font);font-size:.95rem;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
+.form-group input:focus,.form-group select:focus{border-color:var(--accent);background:rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(26,74,110,.12)}
+.btn-primary{width:100%;padding:15px;background:var(--grad-prime);border:none;border-radius:var(--radius-sm);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.4)}
+.btn-primary:hover{transform:translateY(-2px)}
+.login-error{margin-top:12px;padding:12px 16px;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);border-radius:var(--radius-sm);font-size:.85rem;color:#a01f13;display:none}
+.login-error.show{display:block}
+.btn-primary:disabled{opacity:.7;cursor:not-allowed}
+.btn-spinner-inline{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:btnSpinInline .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes btnSpinInline{to{transform:rotate(360deg)}}
+
+/* SHELL */
+#appShell{display:none;min-height:100vh}
+.sidebar{position:fixed;top:14px;left:14px;bottom:14px;width:248px;background:rgba(240,246,252,.96);border:1px solid var(--glass-border);border-radius:0;z-index:100;overflow-y:auto;overflow-x:hidden;box-shadow:var(--shadow-lg),var(--shadow-inset);display:flex;flex-direction:column}
+.sb-brand{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.15)}
+.sb-brand .sb-company{font-family:var(--font-head);font-size:1.4rem;font-weight:800;background:var(--grad-prime);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
+.sb-brand .sb-tagline{font-size:.66rem;color:var(--text-3);letter-spacing:1.5px;margin-top:3px;font-weight:500}
+.sb-user{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:12px;background:rgba(26,74,110,.07);border:1px solid rgba(26,74,110,.14);border-radius:16px}
+.sb-avatar{width:38px;height:38px;border-radius:50%;background:var(--grad-prime);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(26,74,110,.28)}
+.sb-user-info .sb-uname{font-size:.9rem;font-weight:700;color:var(--text-1)}
+.sb-user-info .sb-urole{font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-top:1px}
+.sb-nav{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;color:var(--text-2);font-size:1.05rem;font-weight:500;position:relative;transition:background .12s ease,color .12s ease}
+.nav-item:hover{background:rgba(26,74,110,.08);color:var(--text-1)}
+.nav-item.active{background:linear-gradient(135deg,rgba(26,74,110,.14),rgba(42,100,150,.09));color:var(--accent);font-weight:600}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
+.sb-signout{margin:12px;padding:12px 16px;background:rgba(255,69,58,.06);border:1px solid rgba(255,69,58,.14);border-radius:14px;color:var(--accent3);font-size:.86rem;font-weight:600;cursor:pointer;text-align:center}
+.sb-signout:hover{background:rgba(255,69,58,.12)}
+.topbar{position:fixed;top:14px;left:278px;right:14px;height:60px;background:#f0f7fb;border:1px solid var(--glass-border);border-radius:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:99;box-shadow:var(--shadow-soft),var(--shadow-inset)}
+.topbar-title{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--text-1);letter-spacing:-.02em}
+.main{margin-left:278px;padding-top:88px;padding-left:18px;padding-right:18px;min-height:100vh}
+.page{display:none}
+.page.active{display:block;animation:pageIn .26s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* GLASS CARD */
+.glass-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-soft),var(--shadow-inset);margin-bottom:18px}
+.btn-table-action,.btn-table-secondary{white-space:nowrap;padding:6px 10px;font-size:.86rem}
+tbody td[style*="font-size:.8rem"]{font-size:.95rem !important}
+th[style*="font-size:.72rem"]{font-size:.85rem !important}
+.btn-table-secondary + .btn-table-secondary{position:relative;margin-left:6px}
+.btn-table-secondary + .btn-table-secondary::before{content:'';position:absolute;left:-8px;top:0;bottom:0;width:1.5px;background:#000}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}
+.kpi-card{position:relative;background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-soft),var(--shadow-inset);overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--kpi-accent, var(--grad-prime))}
+.kpi-card.kpi-blue{--kpi-accent:var(--grad-prime)}
+.kpi-card.kpi-gold{--kpi-accent:var(--grad-gold)}
+.kpi-card.kpi-red{--kpi-accent:var(--grad-red)}
+.kpi-card.kpi-green{--kpi-accent:var(--grad-green)}
+.kpi-icon{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;background:var(--kpi-accent, var(--grad-prime));box-shadow:0 6px 16px rgba(26,74,110,.22)}
+.kpi-val{font-family:var(--font-head);font-size:2.1rem;font-weight:700;color:var(--text-1);letter-spacing:-.03em}
+.kpi-label{font-size:.9rem;color:var(--text-2);margin-top:5px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.donut-chart{width:150px;height:150px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-inset)}
+.donut-center{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow-soft)}
+.donut-center .dc-val{font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--text-1)}
+.donut-center .dc-label{font-size:.75rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.donut-legend{display:flex;flex-direction:column;gap:12px;flex:1;min-width:140px}
+.donut-legend-row{display:grid;grid-template-columns:190px 1fr 120px;align-items:center;gap:14px;font-size:1rem;color:var(--text-2)}
+.donut-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+.donut-bar-track{width:100%;height:8px;background:rgba(15,23,42,.07);border-radius:8px;overflow:hidden}
+.donut-bar-fill{height:100%;border-radius:8px;transition:width .5s var(--ease)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:var(--radius)}
+.table-scroll{max-height:max(320px, calc(100vh / 0.9 - 300px));overflow-y:auto}
+#page-followups .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 440px))}
+body.filters-hidden .filter-panel{display:none}
+body.filters-hidden .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 110px))}
+body.filters-hidden #page-followups .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 250px))}
+#billsPagination,#partiesPagination,#fuPagination{display:none !important}
+/* #billsPagination > :not(:first-child),
+#partiesPagination > :not(:first-child),
+#fuPagination > :not(:first-child){display:none} */
+.table-scroll > table > thead th{position:sticky;top:0;z-index:2;background:#eef5fa}
+table{width:100%;border-collapse:separate;border-spacing:0}
+thead th:first-child,tbody td:first-child{border-left:1.5px solid #000}
+thead tr{background:rgba(26,74,110,.05)}
+thead th{padding:11px 12px;font-size:.86rem;color:var(--text-1);text-transform:uppercase;letter-spacing:.6px;font-weight:700;text-align:center;border-top:1.5px solid #000;border-right:1.5px solid #000;border-bottom:1.5px solid #000;white-space:normal}
+thead th.sortable{cursor:pointer;user-select:none}
+thead th.sortable:hover{color:var(--accent)}
+.sort-icon{font-size:.7rem;opacity:.6}
+.col-filter{width:100%;padding:6px 8px;font-size:.78rem;border-radius:8px;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.75);outline:none;font-weight:400;text-transform:none;letter-spacing:0}
+.filter-panel{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow-soft),var(--shadow-inset);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.filter-field label{display:block;font-size:.82rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.filter-field input,.filter-field select{width:100%;padding:8px 10px;font-size:.98rem;border-radius:var(--radius-xs);border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);outline:none}
+.filter-field.filter-clear{display:flex;align-items:flex-end}
+.info-chip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.info-chip{background:rgba(26,74,110,.06);border:1px solid rgba(26,74,110,.12);border-radius:var(--radius-sm);padding:10px 12px}
+.info-chip label{display:block;font-size:.62rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.info-chip .info-val{font-size:.92rem;font-weight:700;color:var(--text-1)}
+.history-item{padding:7px 0;border-bottom:1px solid rgba(15,23,42,.06);font-size:.82rem;color:var(--text-2)}
+.history-item:last-child{border-bottom:none}
+.history-date{font-size:.68rem;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+tbody tr{border-bottom:1px solid rgba(26,74,110,.08)}
+tbody tr:hover{background:rgba(26,74,110,.04)}
+tbody td{padding:8px 8px;font-size:1.02rem;color:var(--text-2);vertical-align:middle;text-align:center;border-right:1.5px solid #000;border-bottom:1.5px solid #000}
+thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:middle;text-align:center;border-right:1.5px solid #000;border-bottom:1.5px solid #000}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:var(--radius-sm);font-size:.86rem;font-weight:600;cursor:pointer;border:none;letter-spacing:-.01em}
+.btn-sm{padding:8px 14px;font-size:.92rem;border-radius:var(--radius-xs)}
+.btn-accent{background:var(--grad-prime);color:#fff;box-shadow:0 6px 18px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.35)}
+.btn-accent:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.5);border:1px solid var(--glass-border);color:var(--text-1);box-shadow:var(--shadow-inset)}
+.btn-ghost:hover{border-color:var(--border-glow);color:var(--accent)}
+
+/* ENHANCED BUTTON STYLES */
+.btn-table-action{background:linear-gradient(135deg,#2a6496,#1a4a6e);color:#fff;border:none;padding:6px 12px;border-radius:var(--radius-xs);font-size:.75rem;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(26,74,110,.25);transition:all .15s ease}
+.btn-table-action:hover{background:linear-gradient(135deg,#3a84c0,#2a6496);transform:translateY(-1px);box-shadow:0 4px 10px rgba(26,74,110,.35)}
+.btn-table-secondary{background:rgba(26,74,110,.08);color:var(--accent);border:1px solid rgba(26,74,110,.2);padding:6px 12px;border-radius:var(--radius-xs);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.btn-table-secondary:hover{background:rgba(26,74,110,.15);border-color:var(--accent)}
+.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.outcome-btn{padding:12px;border-radius:var(--radius-sm);border:1px solid rgba(26,74,110,.15);background:rgba(26,74,110,.06);color:var(--text-2);font-family:var(--font);font-size:.86rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.outcome-btn:hover{background:rgba(26,74,110,.12)}
+.outcome-btn.active{background:var(--grad-prime);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(26,74,110,.25)}
+@media(max-width:900px){.outcome-grid{grid-template-columns:repeat(2,1fr)}}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-header h3{font-size:1.45rem}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-body label{font-size:.9rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip{padding:12px 14px}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip label{font-size:.78rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip .info-val{font-size:1.1rem}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) th{font-size:.85rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) td{font-size:.98rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) td div{font-size:.8rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .history-item{font-size:.98rem}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .history-date{font-size:.8rem}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-body div[style*="font-size:.82rem"]{font-size:.95rem !important}
+:is(#viewModalOverlay,#partyViewModalOverlay) .modal-footer .btn{font-size:.98rem;padding:12px 24px}
+#fuModalOverlay .outcome-btn{font-size:1.02rem;padding:15px}
+#fuModalOverlay .form-group input{font-size:1.02rem}
+#fuModalOverlay .modal-footer .btn{font-size:.98rem;padding:12px 24px}
+
+/* DASHBOARD CHART & GRAPH STYLES */
+.dashboard-analytics{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px;align-items:start}
+@media(max-width:900px){.dashboard-analytics{grid-template-columns:1fr}}
+.chart-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-soft),var(--shadow-inset)}
+.chart-title{font-size:1.1rem;font-weight:700;color:var(--text-1);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.progress-bar-group{margin-bottom:14px}
+.progress-label-row{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.progress-track{width:100%;height:10px;background:rgba(26,74,110,.08);border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+.progress-fill{height:100%;border-radius:10px;transition:width .6s var(--ease)}
+.fill-paid{background:var(--grad-green)}
+.fill-partial{background:var(--grad-prime)}
+.fill-pending{background:var(--grad-gold)}
+.fill-overdue{background:var(--grad-red)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:20px;font-size:.84rem;font-weight:700}
+.badge-gold{background:rgba(255,159,10,.14);color:#c93400;border:1px solid rgba(255,159,10,.28)}
+.badge-blue{background:rgba(26,74,110,.12);color:#0a84ff;border:1px solid rgba(26,74,110,.28)}
+.badge-green{background:rgba(48,209,88,.14);color:#248a3d;border:1px solid rgba(48,209,88,.28)}
+.badge-red{background:rgba(255,69,58,.12);color:#d70015;border:1px solid rgba(255,69,58,.28)}
+.bal-pill{display:inline-block;padding:4px 10px;border-radius:8px;font-weight:700;white-space:nowrap}
+.bal-due{background:rgba(192,57,43,.10);color:#c0392b;border:1px solid rgba(192,57,43,.25)}
+.bal-clear{background:rgba(26,138,74,.10);color:#1a8a4a;border:1px solid rgba(26,138,74,.25)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.25);backdrop-filter:blur(6px) saturate(120%);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:26px;width:100%;max-width:560px;max-height:95vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative}
+.modal-header{flex:0 0 auto;padding:22px 26px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(15,23,42,.07)}
+.modal-body{flex:1 1 auto;overflow-y:auto;padding:22px 26px}
+.modal-footer{flex:0 0 auto;padding:14px 26px 22px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid rgba(15,23,42,.07)}
+.modal-header h3{font-family:var(--font-head);font-size:1.15rem;color:var(--text-1);font-weight:700}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px}
+@media(min-width:901px){
+  #billModalOverlay .modal, #payModalOverlay .modal{max-width:640px}
+  #billModalOverlay .form-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .form-grid{grid-template-columns:1fr}
+}
+
+#sidebarOverlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:99}
+#sidebarOverlay.show{display:block}
+@media(min-width:901px){
+  .sidebar{transition:transform .3s var(--ease)}
+  .topbar{transition:left .3s var(--ease)}
+  .main{transition:margin-left .3s var(--ease)}
+  body.sb-collapsed .sidebar{transform:translateX(-290px)}
+  body.sb-collapsed .topbar{left:14px}
+  body.sb-collapsed .main{margin-left:0}
+}
+@media(max-width:900px){
+  .sidebar{top:0;left:0;bottom:0;width:260px;border-radius:0;transform:translateX(-280px);transition:transform .3s var(--ease);z-index:200}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .topbar{top:0;left:0;right:0;border-radius:0}
+  .main{margin-left:0;padding-top:76px}
+  #hamburgerBtn{display:inline-flex !important}
+  #sidebarOverlay.show{z-index:150}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <div class="brand">Collection Tracker</div>
+      <div class="sub">Vivek Industries</div>
+    </div>
+    <div class="login-card">
+      <h2>Sign In</h2>
+      <div class="role-hint">Use your Doer ID / email and password</div>
+      <div class="login-error" id="loginErr"></div>
+      <div class="form-group">
+        <label>User ID or Email</label>
+        <input id="loginUser" placeholder="e.g. E001 or name@company.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" id="loginBtn" onclick="doLogin()">Sign In</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="appShell">
+  <div class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-company">Collection Tracker</div>
+      <div class="sb-tagline">VIVEK INDUSTRIES</div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar">?</div>
+      <div class="sb-user-info">
+        <div class="sb-uname" id="sbUname"></div>
+        <div class="sb-urole" id="sbUrole"></div>
+      </div>
+    </div>
+    <div class="sb-nav">
+      <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</div>
+      <div class="nav-item" data-page="bills" onclick="showPage('bills')">Bill Wise View</div>
+      <div class="nav-item" data-page="parties" onclick="showPage('parties')">Party Wise View</div>
+      <div class="nav-item" data-page="followups" onclick="showPage('followups')">Call Logs</div>
+    </div>
+    <div class="sb-signout" id="sbSignOut" onclick="doLogout()">Sign Out</div>
+  </div>
+
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <button class="btn btn-sm btn-ghost" id="hamburgerBtn" onclick="toggleSidebar()" title="Toggle sidebar" style="display:inline-flex; padding:8px 12px;">☰</button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <div id="dashHeaderFilters" style="display:flex; align-items:center; gap:6px;">
+        <input type="text" id="dashGlobalSearch" placeholder="Search..." oninput="handleDashFilter()" style="padding:6px 10px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.76rem; width:110px;">
+        <input list="partiesList" type="text" id="dfParty" placeholder="Party" oninput="handleDashFilter()" style="padding:6px 10px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.76rem; width:90px;">
+        <input type="date" id="dfDueFrom" title="Due Date From" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.72rem; width:118px;">
+        <input type="date" id="dfDueTo" title="Due Date To" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.72rem; width:118px;">
+        <button class="btn btn-sm btn-ghost" style="padding:6px 10px; font-size:.72rem;" onclick="clearDashFilters()">Clear</button>
+      </div>
+      <button class="btn btn-sm btn-ghost" id="filterToggleBtn" onclick="toggleFilters()">⏷ Hide Filters</button>
+      <button class="btn btn-sm btn-ghost" id="exportBtn" onclick="exportCurrent()">⤓ Export</button>
+      <button class="btn btn-sm btn-ghost" id="refreshBtn" onclick="refreshAll()">⟳ Refresh</button>
+    </div>
+  </div>
+  <div id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="kpi-grid" id="kpiRow"></div>
+      <div class="kpi-grid" id="collectionKpiRow" style="margin-bottom:18px;"></div>
+      
+      <!-- GRAPH & ANALYTICS SECTION -->
+      <div class="dashboard-analytics">
+        <div class="chart-card">
+          <div class="chart-title">Payment Status Breakdown</div>
+          <div id="statusBarChart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Quick Health Insights</div>
+          <div id="quickInsights" style="font-size:1.02rem; color:var(--text-2); display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+      </div>
+
+      <div class="glass-card" id="ageingCard">
+        <div class="chart-title">Ageing-wise Breakdown</div>
+        <div class="table-wrap">
+          <table id="ageingTable">
+            <thead><tr><th>Bucket</th><th>Outstanding Value</th><th>Bill Count</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <b>Recent Bills</b>
+        <div class="table-wrap">
+          <table id="dashTable"><thead><tr>
+            <th class="sortable" onclick="sortDash('party')">Party <span id="sortIcon-dash-party" class="sort-icon"></span></th>
+            <th class="sortable" onclick="sortDash('billNo')">Bill No <span id="sortIcon-dash-billNo" class="sort-icon"></span></th>
+            <th class="sortable" onclick="sortDash('billAmount')">Amount <span id="sortIcon-dash-billAmount" class="sort-icon"></span></th>
+            <th class="sortable" onclick="sortDash('dueDate')">Due Date <span id="sortIcon-dash-dueDate" class="sort-icon"></span></th>
+            <th class="sortable" onclick="sortDash('status')">Status <span id="sortIcon-dash-status" class="sort-icon"></span></th>
+            <th class="sortable" onclick="sortDash('overdueDays')">Overdue Days <span id="sortIcon-dash-overdueDays" class="sort-icon"></span></th>
+          </tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BILLS -->
+    <div class="page" id="page-bills">
+      <div class="filter-panel">
+        <div class="filter-field"><label>Global Search</label><input type="text" id="billsGlobalSearch" placeholder="Search all columns..." oninput="handleBillsFilter()"></div>
+        <div class="filter-field"><label>Party</label><input list="partiesList" type="text" id="bfParty" placeholder="Any party" oninput="handleBillsFilter()"><datalist id="partiesList"></datalist></div>
+        <div class="filter-field"><label>Bill No</label><input type="text" id="bfBillNo" placeholder="Any" oninput="handleBillsFilter()"></div>
+        <!-- <div class="filter-field"><label>Order ID</label><input type="text" id="bfOrderId" placeholder="Any" oninput="handleBillsFilter()"></div> -->
+        <div class="filter-field"><label>Bill Date</label><input type="date" id="bfBillDate" oninput="handleBillsFilter()"></div>
+        <div class="filter-field"><label>Due Date From</label><input type="date" id="bfDueFrom" oninput="handleBillsFilter()"></div>
+        <div class="filter-field"><label>Due Date To</label><input type="date" id="bfDueTo" oninput="handleBillsFilter()"></div>
+        <div class="filter-field"><label>Status</label>
+          <select id="bfStatus" onchange="handleBillsFilter()">
+            <option value="">All</option>
+            <option value="DUE">DUE</option>
+            <option value="OVERDUE">OVERDUE</option>
+            <option value="RECEIVED">RECEIVED</option>
+          </select>
+        </div>
+        <div class="filter-field"><label>Ageing</label>
+          <select id="bfAgeing" onchange="handleBillsFilter()">
+            <option value="">All</option>
+            <option value="Not Due">Not Due</option>
+            <option value="1-30">1-30</option>
+            <option value="31-60">31-60</option>
+            <option value="61-90">61-90</option>
+            <option value="90+">90+</option>
+            <option value="Received">Received</option>
+          </select>
+        </div>
+        <div class="filter-field filter-clear"><button class="btn btn-sm btn-ghost" onclick="clearBillsFilters()">Clear Filters</button></div>
+      </div>
+      <div class="glass-card">
+        <div class="table-wrap table-scroll">
+          <table id="billsTable">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortBills('party')">Party <span id="sortIcon-party" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortBills('billNo')">Bill No <span id="sortIcon-billNo" class="sort-icon"></span></th>
+                <!-- <th class="sortable" onclick="sortBills('orderId')">Order ID <span id="sortIcon-orderId" class="sort-icon"></span></th> -->
+                <th class="sortable" onclick="sortBills('billDate')">Bill Date <span id="sortIcon-billDate" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortBills('billAmount')">Amount <span id="sortIcon-billAmount" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortBills('balanceAmount')">Balance <span id="sortIcon-balanceAmount" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortBills('dueDate')">Due Date <span id="sortIcon-dueDate" class="sort-icon"></span></th>
+                <th>Credit Days(Red)</th>
+                <th>Payment Terms(Due)</th>
+                <th class="sortable" onclick="sortBills('status')">Status <span id="sortIcon-status" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortBills('overdueDays')">Overdue Days <span id="sortIcon-overdueDays" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortBills('ageing')">Ageing <span id="sortIcon-ageing" class="sort-icon"></span></th>
+                <th>Remarks</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="billsPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
+      </div>
+    </div>
+
+    <!-- FOLLOWUPS -->
+    <div class="page" id="page-followups">
+      <div class="kpi-grid" id="fuKpiRow" style="margin-bottom:16px;"></div>
+      <div class="filter-panel">
+        <div class="filter-field"><label>Search</label><input type="text" id="fuGlobalSearch" placeholder="Party name or mobile..." oninput="handleFuFilter()"></div>
+        <div class="filter-field"><label>Status</label>
+          <select id="ffStatus" onchange="handleFuFilter()">
+            <option value="">All</option>
+            <option value="DUE">DUE</option>
+            <option value="OVERDUE">OVERDUE</option>
+          </select>
+        </div>
+        <div class="filter-field"><label>Next Follow-up From</label><input type="date" id="ffNextFrom" oninput="handleFuFilter()"></div>
+        <div class="filter-field"><label>Next Follow-up To</label><input type="date" id="ffNextTo" oninput="handleFuFilter()"></div>
+        <div class="filter-field filter-clear"><button class="btn btn-sm btn-ghost" onclick="clearFuFilters()">Clear Filters</button></div>
+      </div>
+      <div class="glass-card">
+        <div class="table-wrap table-scroll">
+          <table id="followupTable">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortFu('party')">Party Name <span id="sortIcon-fu-party" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortFu('mobile')">Mobile No. <span id="sortIcon-fu-mobile" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortFu('lastOutcome')">Last Outcome <span id="sortIcon-fu-lastOutcome" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortFu('outcomeDate')">Outcome Date <span id="sortIcon-fu-outcomeDate" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortFu('status')">Status <span id="sortIcon-fu-status" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortFu('nextFollowupDate')">Next Follow-up <span id="sortIcon-fu-nextFollowupDate" class="sort-icon"></span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="fuPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
+      </div>
+    </div>
+
+    <!-- PARTIES -->
+    <div class="page" id="page-parties">
+      <div class="filter-panel">
+        <div class="filter-field"><label>Global Search</label><input type="text" id="partiesGlobalSearch" placeholder="Search all columns..." oninput="handlePartiesFilter()"></div>
+        <div class="filter-field"><label>Party</label><input type="text" id="pfParty" placeholder="Any" oninput="handlePartiesFilter()"></div>
+        <div class="filter-field"><label>Due Date From</label><input type="date" id="pfDueFrom" oninput="handlePartiesFilter()"></div>
+        <div class="filter-field"><label>Due Date To</label><input type="date" id="pfDueTo" oninput="handlePartiesFilter()"></div>
+        <div class="filter-field"><label>Status</label>
+          <select id="pfStatus" onchange="handlePartiesFilter()">
+            <option value="">All</option>
+            <option value="DUE">DUE</option>
+            <option value="OVERDUE">OVERDUE</option>
+            <option value="RECEIVED">RECEIVED</option>
+          </select>
+        </div>
+        <div class="filter-field filter-clear"><button class="btn btn-sm btn-ghost" onclick="clearPartiesFilters()">Clear Filters</button></div>
+      </div>
+      <div class="glass-card">
+        <div class="table-wrap table-scroll">
+          <table id="partiesTable">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortParties('party')">Party <span id="sortIcon-p-party" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('bills')">Bills <span id="sortIcon-p-bills" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('billed')">Billed <span id="sortIcon-p-billed" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('paid')">Received <span id="sortIcon-p-paid" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('balance')">Balance <span id="sortIcon-p-balance" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('credit')">Credit <span id="sortIcon-p-credit" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('earliestDue')">Due Date <span id="sortIcon-p-earliestDue" class="sort-icon"></span></th>
+                <th>Credit Days(Red)</th>
+                <th>Payment Terms(Due)</th>
+                <th class="sortable" onclick="sortParties('status')">Status <span id="sortIcon-p-status" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('overdueDays')">Overdue Days <span id="sortIcon-p-overdueDays" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('oldestOverdueDays')">Oldest Overdue <span id="sortIcon-p-oldestOverdueDays" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortParties('lastReceiptDate')">Last Receipt <span id="sortIcon-p-lastReceiptDate" class="sort-icon"></span></th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="partiesPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAY PARTY MODAL -->
+<div class="modal-overlay" id="payPartyModalOverlay">
+  <div class="modal" style="max-width:680px; max-height:95vh;">
+    <div class="modal-header"><h3>Receive — <span id="ppPartyLabel"></span></h3></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Lump Sum Amount</label><input id="ppAmount" type="number" oninput="recalcPartyAllocation()"></div>
+        <div class="form-group"><label>Payment Date</label><input id="ppDate" type="date"></div>
+        <div class="form-group"><label>Mode</label>
+          <select id="ppMode" onchange="togglePpModeFields()">
+            <option value="">Select</option>
+            <option value="Cheque">Cheque</option>
+            <option value="NEFT">NEFT</option>
+            <option value="RTGS">RTGS</option>
+            <option value="UPI">UPI</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group" id="ppChequeNoGroup" style="display:none;"><label>Cheque No.</label><input id="ppChequeNo" placeholder="Applied to all bills below"></div>
+        <div class="form-group"><label>Reference No.</label><input id="ppRefNo" placeholder="Applied to all bills below"></div>
+      </div>
+      <div id="ppCreditRow" style="display:none;margin-top:-6px;margin-bottom:14px;font-size:0.85rem;display:flex;align-items:center;gap:10px;">
+          <span>Available Credit: ₹<span id="ppCreditAmt">0</span></span>
+          <button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="useCreditInPayParty()">Use</button>
+        </div>
+      <div id="ppAllocationArea"></div>
+      <div id="ppLeftoverNote" style="margin-top:10px; font-size:0.85rem; color:var(--text-2);"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closePayPartyModal()">Cancel</button>
+      <button class="btn btn-accent" id="ppSaveBtn" onclick="savePartyPayment()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- BILL MODAL -->
+<div class="modal-overlay" id="billModalOverlay">
+  <div class="modal">
+    <div class="modal-header"><h3>New Bill</h3></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Party / Particulars</label><input id="bParty" list="bPartyConfigList" oninput="onBPartyChange()"><datalist id="bPartyConfigList"></datalist></div>
+        <div class="form-group"><label>Bill No.</label><input id="bBillNo"></div>
+        <!-- <div class="form-group"><label>Order ID</label><input id="bOrderId"></div> -->
+        <div class="form-group"><label>Bill Date</label><input id="bBillDate" type="date" onchange="recalcBDueDate()"></div>
+        <div class="form-group"><label>Bill Amount</label><input id="bAmount" type="number"></div>
+        <div class="form-group"><label>Bill Due Date</label><input id="bDueDate" type="date"></div>
+        <div class="form-group"><label>Remarks / Follow-up</label><input id="bNotes" placeholder="Optional"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeBillModal()">Cancel</button>
+      <button class="btn btn-accent" id="bSaveBtn" onclick="saveBill()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModalOverlay">
+  <div class="modal">
+    <div class="modal-header"><h3>Record Payment</h3></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Amount Received</label><input id="pAmount" type="number" min="0" oninput="clampPAmount()"></div>
+        <div class="form-group"><label>Payment Date</label><input id="pDate" type="date"></div>
+        <div class="form-group"><label>Mode</label>
+          <select id="pMode" onchange="togglePModeFields()">
+            <option value="">Select</option>
+            <option value="Cheque">Cheque</option>
+            <option value="NEFT">NEFT</option>
+            <option value="RTGS">RTGS</option>
+            <option value="UPI">UPI</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group" id="pChequeNoGroup" style="display:none;"><label>Cheque No.</label><input id="pChequeNo"></div>
+        <div class="form-group"><label>Reference No.</label><input id="pRef"></div>
+      </div>
+      <div id="pCreditRow" style="display:none;margin-top:-6px;margin-bottom:14px;font-size:0.85rem;align-items:center;gap:10px;">
+        <span>Available Credit: ₹<span id="pCreditAmt">0</span></span>
+        <button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="useCreditInPayment()">Use</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closePayModal()">Cancel</button>
+      <button class="btn btn-accent" id="pSaveBtn" onclick="savePayment()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW COLLECTION LOGS MODAL -->
+<div class="modal-overlay" id="viewModalOverlay">
+  <div class="modal" style="max-width:1180px; max-height:95vh;">
+    <div class="modal-header"><h3>Collection Logs — <span id="viewBillLabel"></span></h3></div>
+    <div class="modal-body">
+      <div id="viewInfoGrid" class="info-chip-grid"></div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
+        <div id="viewLastOrders"></div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
+        <div id="viewJournals"></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewHistoryList','viewHistoryArrow')"><span id="viewHistoryArrow">▸</span> Conversation History</label>
+        <div id="viewHistoryList" style="display:none; max-height:160px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+      </div>
+      <div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewPaymentLogsList','viewPaymentArrow')"><span id="viewPaymentArrow">▸</span> Payment Logs</label>
+        <div id="viewPaymentLogsList" style="display:none; max-height:200px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeViewModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOLLOWUP MODAL -->
+<div class="modal-overlay" id="fuModalOverlay">
+  <div class="modal" style="max-width:1180px; max-height:95vh;">
+    <div class="modal-header"><h3>Log Follow-up — <span id="fuPartyLabel"></span></h3></div>
+    <div class="modal-body">
+      <div id="fuInfoGrid" class="info-chip-grid"></div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
+        <div id="fuLastOrders"></div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
+        <div id="fuJournals"></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('fuHistoryList','fuHistoryArrow')"><span id="fuHistoryArrow">▸</span> Conversation History</label>
+        <div id="fuHistoryList" style="display:none; max-height:160px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('fuPaymentLogsList','fuPaymentArrow')"><span id="fuPaymentArrow">▸</span> Payment Logs</label>
+        <div id="fuPaymentLogsList" style="display:none; max-height:200px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+      </div>
+      <input type="hidden" id="fuPlanned">
+      <input type="hidden" id="fuBillId">
+      <input type="hidden" id="fuOutcome">
+      <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Call Outcome</label>
+      <div class="outcome-grid" id="fuOutcomeGrid">
+        <button type="button" class="outcome-btn" data-val="Order Placed" onclick="selectOutcome(this)">Order Placed</button>
+        <button type="button" class="outcome-btn" data-val="Follow Up" onclick="selectOutcome(this)">Follow Up</button>
+        <button type="button" class="outcome-btn" data-val="No Answer" onclick="selectOutcome(this)">No Answer</button>
+        <button type="button" class="outcome-btn" data-val="Not Interested" onclick="selectOutcome(this)">Not Interested</button>
+        <button type="button" class="outcome-btn" data-val="Price Issue" onclick="selectOutcome(this)">Price Issue</button>
+        <button type="button" class="outcome-btn" data-val="Cancel" onclick="selectOutcome(this)">Cancel</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Actual Date</label><input id="fuActual" type="date"></div>
+        <div class="form-group"><label>Next Follow-up Date</label><input id="fuNext" type="date"></div>
+      </div>
+      <div class="form-group"><label>Remarks</label><input id="fuRemarks" placeholder="What was discussed..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeFuModal()">Cancel</button>
+      <button class="btn btn-accent" id="fuSaveBtn" onclick="saveFollowup()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- PARTY VIEW MODAL -->
+<div class="modal-overlay" id="partyViewModalOverlay">
+  <div class="modal" style="max-width:1180px; max-height:95vh;">
+    <div class="modal-header"><h3>Party Overview — <span id="pvPartyLabel"></span></h3></div>
+    <div class="modal-body">
+      <div id="pvInfoGrid" class="info-chip-grid"></div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
+        <div id="pvLastOrders"></div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
+        <div id="pvJournals"></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvHistoryList','pvHistoryArrow')"><span id="pvHistoryArrow">▸</span> All Conversations</label>
+        <div id="pvHistoryList" style="display:none; max-height:220px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+      </div>
+      <div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvPaymentLogsList','pvPaymentArrow')"><span id="pvPaymentArrow">▸</span> All Payment Logs</label>
+        <div id="pvPaymentLogsList" style="display:none; max-height:220px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closePartyViewModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP = { 
+  user: null, 
+  bills: [], 
+  followups: [], 
+  config: [],
+  paymentLogs: [],
+  journals: [],
+  billsSort: { key: null, dir: 1 },
+  fuSort: { key: null, dir: 1 },
+  dashSort: { key: null, dir: 1 },
+  partiesSort: { key: null, dir: 1 },
+  partiesExpanded: {},
+  activeBillId: null,
+  billsPage: 1,
+  billsPerPage: 100000,
+  fuPage: 1,
+  fuPerPage: 100000,
+  partiesPage: 1,
+  partiesPerPage: 100000
+};
+const SSO = <?!= ssoBootstrap ?>;
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  localStorage.removeItem('paytrack_sess'); // no persisted auto-login, ever
+  if (SSO && SSO.ok){
+    APP.user = SSO.user; APP.role = SSO.role; APP.viaSSO = true;
+    bootApp();
+  }
+  // No SSO token and nothing saved -> login screen stays shown (default state).
+});
+
+function doLogin(){
+  const userId = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const errEl = document.getElementById('loginErr');
+  const btn = document.getElementById('loginBtn');
+  errEl.classList.remove('show'); errEl.textContent = '';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="btn-spinner-inline"></span> Signing in...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.disabled = false; btn.textContent = 'Sign In';
+    if (!res || !res.ok || !res.data.ok){
+      errEl.textContent = (res && res.data && res.data.error) || (res && res.error) || 'Login failed';
+      errEl.classList.add('show');
+      return;
+    }
+    const session = res.data;
+    APP.user = session.user; APP.role = session.role; APP.viaSSO = false;
+    bootApp();
+  }).withFailureHandler(err=>{
+    btn.disabled = false; btn.textContent = 'Sign In';
+    errEl.textContent = err.message; errEl.classList.add('show');
+  }).api('authenticate', { userId, password: pass });
+}
+
+function doLogout(){
+  APP.user = null; APP.role = null; APP.viaSSO = false; APP.bills = [];
+  document.getElementById('sbSignOut').style.display = '';
+  document.getElementById('appShell').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+}
+
+function bootApp(){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appShell').style.display = 'block';
+  document.getElementById('sbUname').textContent = APP.user.name;
+  document.getElementById('sbUrole').textContent = APP.role;
+  document.getElementById('sbAvatar').textContent = (APP.user.name||'?').charAt(0).toUpperCase();
+  if (APP.viaSSO) document.getElementById('sbSignOut').style.display = 'none';
+  document.getElementById('dashHeaderFilters').style.display = 'flex';
+  loadBills();
+  loadFollowups();
+  loadConfig();
+  loadPaymentLogs();
+  loadJournals();
+}
+
+function refreshAll(){
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = '⟳ Refreshing...';
+  Promise.resolve().then(()=>{ loadBills(); loadFollowups(); loadConfig(); loadPaymentLogs(); loadJournals(); });
+  setTimeout(()=>{ btn.disabled = false; btn.textContent = label; }, 800);
+}
+
+function loadConfig(){
+  google.script.run.withSuccessHandler(res=>{
+    if (!res || !res.ok) return;
+    APP.config = res.data;
+    document.getElementById('bPartyConfigList').innerHTML =
+      APP.config.map(c => `<option value="${escapeHtml(c['Customer / Party Name'])}">`).join('');
+    renderPartiesTable();
+  }).withFailureHandler(err=>{
+    console.error('getConfig FAILED:', err.message, err);
+  }).api('getConfig', {});
+}
+
+function onBPartyChange(){
+  recalcBDueDate();
+}
+
+function recalcBDueDate(){
+  const partyVal = val('bParty');
+  const billDateVal = val('bBillDate');
+  const cfg = APP.config.find(c => c['Customer / Party Name'] === partyVal);
+  if (!cfg || !billDateVal || cfg['Credit Days'] === undefined || cfg['Credit Days'] === '') return;
+  const bd = new Date(billDateVal);
+  bd.setDate(bd.getDate() + Number(cfg['Credit Days']));
+  document.getElementById('bDueDate').value = bd.toISOString().slice(0,10);
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelector('.nav-item[data-page="'+name+'"]').classList.add('active');
+  const titles = { dashboard:'Dashboard', bills:'Bill Wise View', parties:'Party Wise View', followups:'Call Logs' };
+  document.getElementById('pageTitle').textContent = titles[name] || (name.charAt(0).toUpperCase()+name.slice(1));
+  document.getElementById('dashHeaderFilters').style.display = (name === 'dashboard') ? 'flex' : 'none';
+  closeSidebar();
+}
+
+function toggleFilters(){
+  const hidden = document.body.classList.toggle('filters-hidden');
+  document.getElementById('filterToggleBtn').textContent = hidden ? '⏵ Show Filters' : '⏷ Hide Filters';
+}
+
+function toggleSidebar(){
+  if (window.matchMedia('(min-width:901px)').matches){
+    document.body.classList.toggle('sb-collapsed');
+    return;
+  }
+  document.getElementById('sidebar').classList.toggle('mobile-open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+function normalizeBillStatus(s){
+  const v = String(s || '').trim().toLowerCase();
+  if (v === 'paid' || v === 'overpaid') return 'PAID';
+  if (v.indexOf('part') === 0) return 'PARTIAL';
+  if (v === 'not due' || v === 'due') return 'PENDING';
+  if (v === 'overdue' || v === 'pending' || v === 'due' || v === '') return 'PENDING';
+  return String(s).toUpperCase();
+}
+
+function loadBills(){
+  google.script.run.withSuccessHandler(res=>{
+    if (!res || !res.ok) return;
+    APP.bills = res.data.map(b => ({ ...b, status: normalizeBillStatus(b.status) }));
+    populatePartyDatalist();
+    handleBillsFilter();
+    renderDashboard();
+    renderPartiesTable();
+    renderFollowupsTable();
+  }).withFailureHandler(err=>{
+    console.error('getBills FAILED:', err.message, err);
+  }).api('getBills', {});
+}
+
+function fmtCreditDays(v){
+  const s = String(v ?? '').trim();
+  if (s === '') return '—';
+  return isNaN(s) ? s : s + (s === '1' ? ' day' : ' days');
+}
+function fmtTerms(v){
+  const s = String(v ?? '').trim();
+  return s === '' ? '—' : s;
+}
+function latestBillOf(party){
+  return APP.bills.filter(b => b.party === party)
+    .sort((a,b) => String(b.billDate).localeCompare(String(a.billDate)))[0] || null;
+}
+
+function computePartySummary(){
+  const map = {};
+  APP.bills.forEach(b=>{
+    if (!map[b.party]) map[b.party] = { party: b.party, bills: 0, billed: 0, balance: 0, earliestDue: null, oldestOverdueDays: 0 };
+    const m = map[b.party];
+    m.bills++;
+    m.billed += Number(b.billAmount) || 0;
+    m.balance += Number(b.balanceAmount) || 0;
+    if (Number(b.balanceAmount) > 0 && b.dueDate && (!m.earliestDue || new Date(b.dueDate) < new Date(m.earliestDue))) {
+      m.earliestDue = b.dueDate;
+    }
+    const od = getOverdueDays(b);
+    if (od !== '' && od > m.oldestOverdueDays) m.oldestOverdueDays = od;
+  });
+  return Object.values(map).map(m=>{
+    const cfg = APP.config.find(c => c['Customer / Party Name'] === m.party);
+    m.credit = cfg ? (Number(cfg['Credit Balance']) || 0) : 0;
+    m.remarks = cfg ? (cfg['REMARKS'] || '') : '';
+    const lb = latestBillOf(m.party);
+    m.creditDays = lb ? lb.creditDays : '';
+    m.paymentTerms = lb ? lb.paymentTerms : '';
+    m.paid = m.billed - m.balance;
+    const pseudoBill = { status: m.balance > 0 ? 'PENDING' : 'PAID', dueDate: m.earliestDue };
+    m.displayStatus = getDisplayStatus(pseudoBill);
+    m.overdueDays = getOverdueDays(pseudoBill);
+    const partyBillIds = APP.bills.filter(b => b.party === m.party).map(b => b.id);
+    const receipts = (APP.paymentLogs || []).filter(l => partyBillIds.indexOf(l.billId) > -1 && l.paymentDate);
+    m.lastReceiptDate = receipts.length ? receipts.map(l => l.paymentDate).sort().slice(-1)[0] : '';
+    return m;
+  });
+}
+
+function sortParties(key){
+  if (APP.partiesSort.key === key) APP.partiesSort.dir *= -1;
+  else { APP.partiesSort.key = key; APP.partiesSort.dir = 1; }
+  ['party','bills','billed','paid','balance','credit','earliestDue','status','overdueDays','oldestOverdueDays','lastReceiptDate'].forEach(k=>{
+    const el = document.getElementById('sortIcon-p-'+k);
+    if (el) el.textContent = (k===key) ? (APP.partiesSort.dir===1?'▲':'▼') : '';
+  });
+  renderPartiesTable();
+}
+
+function handlePartiesFilter(){
+  APP.partiesPage = 1;
+  renderPartiesTable();
+}
+
+function clearPartiesFilters(){
+  ['pfParty','pfDueFrom','pfDueTo'].forEach(id=>{
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('pfStatus').value = '';
+  document.getElementById('partiesGlobalSearch').value = '';
+  handlePartiesFilter();
+}
+
+function toggleExpandParty(party){
+  APP.partiesExpanded[party] = !APP.partiesExpanded[party];
+  renderPartiesTable();
+}
+
+function applyPartiesSort(arr, sortState){
+  if (!sortState.key) return arr;
+  const key = sortState.key, dir = sortState.dir;
+  return [...arr].sort((a,b)=>{
+    let va = key === 'status' ? a.displayStatus : a[key];
+    let vb = key === 'status' ? b.displayStatus : b[key];
+    if (key === 'overdueDays') { va = va === '' ? -1 : va; vb = vb === '' ? -1 : vb; }
+    const na = Number(va), nb = Number(vb);
+    if (!isNaN(na) && !isNaN(nb) && va !== '' && vb !== '') { va = na; vb = nb; }
+    else if (!isNaN(Date.parse(va)) && !isNaN(Date.parse(vb)) && va && vb) { va = new Date(va); vb = new Date(vb); }
+    else { va = String(va||'').toLowerCase(); vb = String(vb||'').toLowerCase(); }
+    if (va < vb) return -1*dir;
+    if (va > vb) return 1*dir;
+    return 0;
+  });
+}
+
+function renderPartiesTable(){
+  if (!APP.bills.length) return;
+  const searchVal = (document.getElementById('partiesGlobalSearch')?.value || '').toLowerCase();
+  const fParty = (document.getElementById('pfParty')?.value || '').toLowerCase();
+  const fDueFrom = document.getElementById('pfDueFrom')?.value || '';
+  const fDueTo = document.getElementById('pfDueTo')?.value || '';
+  const fStatus = document.getElementById('pfStatus')?.value || '';
+
+  let summary = computePartySummary();
+  summary = summary.filter(m => {
+    const partyBillsText = APP.bills.filter(b => b.party === m.party).map(b =>
+      [b.billNo, b.orderId, fmtDate(b.billDate), b.billAmount, b.balanceAmount, fmtDate(b.dueDate), getDisplayStatus(b), b.method, b.notes]
+        .map(v => String(v ?? '').toLowerCase()).join(' | ')
+    ).join(' | ');
+    const rowText = [m.party, m.bills, m.billed, m.paid, m.balance, m.credit, fmtDate(m.earliestDue), m.displayStatus, m.overdueDays]
+      .map(v => String(v ?? '').toLowerCase()).join(' | ') + ' | ' + partyBillsText;
+    const matchesGlobal = !searchVal || rowText.includes(searchVal);
+    const matchesParty = !fParty || String(m.party).toLowerCase().includes(fParty);
+    const dueVal = m.earliestDue ? String(m.earliestDue).slice(0,10) : '';
+    const matchesDueFrom = !fDueFrom || (dueVal && dueVal >= fDueFrom);
+    const matchesDueTo = !fDueTo || (dueVal && dueVal <= fDueTo);
+    const matchesStatus = fStatus ? m.displayStatus === fStatus : m.displayStatus !== 'RECEIVED';
+    return matchesGlobal && matchesParty && matchesDueFrom && matchesDueTo && matchesStatus;
+  });
+  if (searchVal) { summary.forEach(m => { APP.partiesExpanded[m.party] = true; }); }
+  summary = applyPartiesSort(summary, APP.partiesSort);
+  APP.partiesFiltered = summary;
+
+  const totalPages = Math.ceil(summary.length / APP.partiesPerPage) || 1;
+  if (APP.partiesPage > totalPages) APP.partiesPage = totalPages;
+  const start = (APP.partiesPage - 1) * APP.partiesPerPage;
+  const paginated = summary.slice(start, start + APP.partiesPerPage);
+
+  const tbody = document.querySelector('#partiesTable tbody');
+  tbody.innerHTML = paginated.map(m => {
+    const expanded = !!APP.partiesExpanded[m.party];
+    const partyBills = APP.bills.filter(b => b.party === m.party && getDisplayStatus(b) !== 'RECEIVED');
+    const detailRow = expanded ? `
+      <tr><td colspan="14" style="background:rgba(26,74,110,.04); padding:10px 14px;">
+        <table style="width:100%;">
+          <thead><tr>
+            <th style="font-size:.72rem;">Bill No</th>
+            <th style="font-size:.72rem;">Bill Date</th>
+            <th style="font-size:.72rem;">Amount</th>
+            <th style="font-size:.72rem;">Received</th>
+            <th style="font-size:.72rem;">Balance</th>
+            <th style="font-size:.72rem;">Due Date</th>
+            <th style="font-size:.72rem;">Status</th>
+            <th style="font-size:.72rem;">Overdue Days</th>
+            <th style="font-size:.72rem;">Ageing</th>
+            <th style="font-size:.72rem;">Action</th>
+          </tr></thead>
+          <tbody>
+            ${partyBills.map(b => {
+              const amt = Number(b.billAmount)||0, bal = Number(b.balanceAmount)||0, paid = amt - bal;
+              return `<tr>
+                <td style="font-size:.8rem;">${escapeHtml(b.billNo)}</td>
+                <td style="font-size:.8rem;">${fmtDate(b.billDate)}</td>
+                <td style="font-size:.8rem;">₹${amt.toLocaleString('en-IN')}</td>
+                <td style="font-size:.8rem;">₹${paid.toLocaleString('en-IN')}</td>
+                <td style="font-size:.8rem;">₹${bal.toLocaleString('en-IN')}</td>
+                <td style="font-size:.8rem;">${fmtDate(b.dueDate)}</td>
+                <td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td>
+                <td style="font-size:.8rem;">${getOverdueDays(b) !== '' ? getOverdueDays(b) + ' days' : '—'}</td>
+                <td style="font-size:.8rem;">${escapeHtml(getAgeingBucket(b))}</td>
+                <td><button class="btn-table-secondary" onclick="openViewModal('${b.id}')">View</button></td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="10" style="font-size:.82rem;color:var(--text-3);">No due or overdue bills for this party.</td></tr>'}
+          </tbody>
+        </table>
+      </td></tr>` : '';
+    return `
+    <tr>
+      <td style="cursor:pointer;" onclick="toggleExpandParty('${escapeHtml(m.party)}')" title="${escapeHtml(m.remarks || '')}">${expanded?'▾':'▸'} ${escapeHtml(m.party)}</td>
+      <td>${m.bills}</td>
+      <td>₹${m.billed.toLocaleString('en-IN')}</td>
+      <td>₹${m.paid.toLocaleString('en-IN')}</td>
+      <td><span class="bal-pill ${m.balance > 0 ? 'bal-due' : 'bal-clear'}">₹${m.balance.toLocaleString('en-IN')}</span></td>
+      <td>${m.credit ? '₹'+m.credit.toLocaleString('en-IN') : '—'}</td>
+      <td>${fmtDate(m.earliestDue)}</td>
+      <td>${escapeHtml(fmtCreditDays(m.creditDays))}</td>
+      <td>${escapeHtml(fmtTerms(m.paymentTerms))}</td>
+      <td><span class="badge ${displayBadgeClass(m.displayStatus)}">${m.displayStatus}</span></td>
+      <td>${m.overdueDays !== '' ? m.overdueDays + ' days' : '—'}</td>
+      <td>${m.oldestOverdueDays > 0 ? m.oldestOverdueDays + ' days' : '—'}</td>
+      <td>${m.lastReceiptDate ? fmtDate(m.lastReceiptDate) : '—'}</td>
+      <td>
+        <div style="display:flex; gap:6px; flex-wrap:nowrap; justify-content:center; align-items:center;">
+         
+          <button class="btn-table-secondary" onclick="openPartyViewModal('${escapeHtml(m.party)}')">View</button>
+          <button class="btn-table-secondary" onclick="openPartyFollowup('${escapeHtml(m.party)}')">Follow-up</button>
+        </div>
+      </td>
+    </tr>${detailRow}`;
+  }).join('');
+
+  tbody.closest('.table-scroll').scrollTop = 0;
+  document.getElementById('partiesPagination').innerHTML = `
+    <span>Showing ${summary.length ? start + 1 : 0} to ${Math.min(start + APP.partiesPerPage, summary.length)} of ${summary.length} entries</span>
+    <div style="display:flex; gap:6px;">
+      <button class="btn btn-sm btn-ghost" ${APP.partiesPage === 1 ? 'disabled style="opacity:0.5"' : ''} onclick="APP.partiesPage--; renderPartiesTable();">Prev</button>
+      <span style="padding:6px 10px; font-weight:600;">Page ${APP.partiesPage} of ${totalPages}</span>
+      <button class="btn btn-sm btn-ghost" ${APP.partiesPage >= totalPages ? 'disabled style="opacity:0.5"' : ''} onclick="APP.partiesPage++; renderPartiesTable();">Next</button>
+    </div>
+  `;
+}
+
+function populatePartyDatalist(){
+  const parties = [...new Set(APP.bills.map(b => b.party).filter(Boolean))];
+  document.getElementById('partiesList').innerHTML = parties.map(p => `<option value="${escapeHtml(p)}">`).join('');
+}
+
+function handleBillsFilter(){
+  APP.billsPage = 1;
+  renderBillsTable();
+}
+
+function clearBillsFilters(){
+  ['bfParty','bfBillNo','bfOrderId','bfBillDate','bfDueFrom','bfDueTo'].forEach(id=>{
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('bfStatus').value = '';
+  document.getElementById('bfAgeing').value = '';
+  document.getElementById('billsGlobalSearch').value = '';
+  handleBillsFilter();
+}
+
+function sortBills(key){
+  if (APP.billsSort.key === key) APP.billsSort.dir *= -1;
+  else { APP.billsSort.key = key; APP.billsSort.dir = 1; }
+  ['party','billNo','billDate','billAmount','balanceAmount','dueDate','status','overdueDays','ageing'].forEach(k=>{
+    document.getElementById('sortIcon-'+k).textContent = (k===key) ? (APP.billsSort.dir===1?'▲':'▼') : '';
+  });
+  renderBillsTable();
+}
+
+function sortDash(key){
+  if (APP.dashSort.key === key) APP.dashSort.dir *= -1;
+  else { APP.dashSort.key = key; APP.dashSort.dir = 1; }
+  ['party','billNo','billAmount','dueDate','status','overdueDays'].forEach(k=>{
+    document.getElementById('sortIcon-dash-'+k).textContent = (k===key) ? (APP.dashSort.dir===1?'▲':'▼') : '';
+  });
+  renderDashboard();
+}
+
+function applySort(arr, sortState){
+  if (!sortState.key) return arr;
+  const key = sortState.key, dir = sortState.dir;
+  return [...arr].sort((a,b)=>{
+    let va, vb;
+    if (key === 'status') {
+      va = getDisplayStatus(a); vb = getDisplayStatus(b);
+    } else if (key === 'overdueDays') {
+      va = getOverdueDays(a); vb = getOverdueDays(b);
+      va = va === '' ? -1 : va; vb = vb === '' ? -1 : vb;
+    } else if (key === 'ageing') {
+      const ageingRank = { 'Not Due':0, '1-30':1, '31-60':2, '61-90':3, '90+':4, 'Received':5 };
+      va = ageingRank[getAgeingBucket(a)]; vb = ageingRank[getAgeingBucket(b)];
+    } else {
+      va = a[key]; vb = b[key];
+    }
+    const na = Number(va), nb = Number(vb);
+    if (!isNaN(na) && !isNaN(nb) && va !== '' && vb !== '') { va = na; vb = nb; }
+    else if (!isNaN(Date.parse(va)) && !isNaN(Date.parse(vb)) && va && vb) { va = new Date(va); vb = new Date(vb); }
+    else { va = String(va||'').toLowerCase(); vb = String(vb||'').toLowerCase(); }
+    if (va < vb) return -1*dir;
+    if (va > vb) return 1*dir;
+    return 0;
+  });
+}
+
+function renderBillsTable(){
+  const searchVal = (document.getElementById('billsGlobalSearch')?.value || '').toLowerCase();
+  const partyVal = (document.getElementById('billsPartyFilter')?.value || '').toLowerCase();
+  const statusVal = document.getElementById('billsStatusFilter')?.value || '';
+
+  const fParty = (document.getElementById('bfParty')?.value || '').toLowerCase();
+  const fBillNo = (document.getElementById('bfBillNo')?.value || '').toLowerCase();
+  const fOrderId = (document.getElementById('bfOrderId')?.value || '').toLowerCase();
+  const fBillDate = document.getElementById('bfBillDate')?.value || '';
+  const fDueFrom = document.getElementById('bfDueFrom')?.value || '';
+  const fDueTo = document.getElementById('bfDueTo')?.value || '';
+  const fStatus = document.getElementById('bfStatus')?.value || '';
+  const fAgeing = document.getElementById('bfAgeing')?.value || '';
+
+  let filtered = APP.bills.filter(b => {
+    const rowText = [
+      b.party, b.billNo, b.orderId, fmtDate(b.billDate), b.billAmount, b.balanceAmount,
+      fmtDate(b.dueDate), getDisplayStatus(b), getOverdueDays(b), b.notes
+    ].map(v => String(v ?? '').toLowerCase()).join(' | ');
+    const matchesGlobal = !searchVal || rowText.includes(searchVal);
+    const matchesParty = !fParty || String(b.party||'').toLowerCase().includes(fParty);
+    const matchesStatus = fStatus ? getDisplayStatus(b) === fStatus : (getDisplayStatus(b) !== 'RECEIVED' || fAgeing === 'Received');
+    const matchesBillNo = !fBillNo || String(b.billNo||'').toLowerCase().includes(fBillNo);
+    const matchesOrderId = !fOrderId || String(b.orderId||'').toLowerCase().includes(fOrderId);
+    const matchesBillDate = !fBillDate || (b.billDate && String(b.billDate).slice(0,10) === fBillDate);
+    const dueVal = b.dueDate ? String(b.dueDate).slice(0,10) : '';
+    const matchesDueFrom = !fDueFrom || (dueVal && dueVal >= fDueFrom);
+    const matchesDueTo = !fDueTo || (dueVal && dueVal <= fDueTo);
+    const matchesAgeing = !fAgeing || getAgeingBucket(b) === fAgeing;
+    return matchesGlobal && matchesParty && matchesStatus && matchesBillNo && matchesOrderId &&
+      matchesBillDate && matchesDueFrom && matchesDueTo && matchesAgeing;
+  });
+  filtered = applySort(filtered, APP.billsSort);
+  APP.billsFiltered = filtered;
+
+  const totalPages = Math.ceil(filtered.length / APP.billsPerPage) || 1;
+  if (APP.billsPage > totalPages) APP.billsPage = totalPages;
+  const start = (APP.billsPage - 1) * APP.billsPerPage;
+  const paginated = filtered.slice(start, start + APP.billsPerPage);
+
+  const tbody = document.querySelector('#billsTable tbody');
+  tbody.innerHTML = paginated.map(b=>`
+    <tr>
+      <td>${escapeHtml(b.party)}</td><td>${escapeHtml(b.billNo)}</td><td>${fmtDate(b.billDate)}</td>
+      <td>₹${Number(b.billAmount || 0).toLocaleString('en-IN')}</td><td><span class="bal-pill ${Number(b.balanceAmount) > 0 ? 'bal-due' : 'bal-clear'}">₹${Number(b.balanceAmount || 0).toLocaleString('en-IN')}</span></td><td>${fmtDate(b.dueDate)}</td><td>${escapeHtml(fmtCreditDays(b.creditDays))}</td><td>${escapeHtml(fmtTerms(b.paymentTerms))}</td>
+      <td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td>
+      <td>${getOverdueDays(b) !== '' ? getOverdueDays(b) + ' days' : '—'}</td>
+      <td>${escapeHtml(getAgeingBucket(b))}</td>
+      <td>${escapeHtml(b.notes || '—')}</td>
+      <td>
+        <div style="display:flex; gap:6px; flex-wrap:nowrap; justify-content:center; align-items:center;">
+          
+          <button class="btn-table-secondary" onclick="openFuModal('${b.id}')">Follow-up</button>
+          <button class="btn-table-secondary" onclick="openViewModal('${b.id}')">View</button>
+        </div>
+      </td>
+    </tr>`).join('');
+
+  tbody.closest('.table-scroll').scrollTop = 0;
+  // Render Pagination controls
+  document.getElementById('billsPagination').innerHTML = `
+    <span>Showing ${filtered.length ? start + 1 : 0} to ${Math.min(start + APP.billsPerPage, filtered.length)} of ${filtered.length} entries</span>
+    <div style="display:flex; gap:6px;">
+      <button class="btn btn-sm btn-ghost" ${APP.billsPage === 1 ? 'disabled style="opacity:0.5"' : ''} onclick="APP.billsPage--; renderBillsTable();">Prev</button>
+      <span style="padding:6px 10px; font-weight:600;">Page ${APP.billsPage} of ${totalPages}</span>
+      <button class="btn btn-sm btn-ghost" ${APP.billsPage >= totalPages ? 'disabled style="opacity:0.5"' : ''} onclick="APP.billsPage++; renderBillsTable();">Next</button>
+    </div>
+  `;
+}
+
+function loadFollowups(){
+  google.script.run.withSuccessHandler(res=>{
+    if (!res || !res.ok) return;
+    APP.followups = res.data;
+    renderFollowupsTable();
+  }).withFailureHandler(err=>{
+    console.error('getFollowupLogs FAILED:', err.message, err);
+  }).api('getFollowupLogs', {});
+}
+
+function loadPaymentLogs(){
+  google.script.run.withSuccessHandler(res=>{
+    if (!res || !res.ok) return;
+    APP.paymentLogs = res.data;
+    renderPartiesTable();
+  }).withFailureHandler(err=>{
+    console.error('getPaymentLogs FAILED:', err.message, err);
+  }).api('getPaymentLogs', {});
+}
+
+function handleFuFilter(){
+  APP.fuPage = 1;
+  renderFollowupsTable();
+}
+
+function clearFuFilters(){
+  ['ffNextFrom','ffNextTo'].forEach(id=>{
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('ffStatus').value = '';
+  document.getElementById('fuGlobalSearch').value = '';
+  handleFuFilter();
+}
+
+function sortFu(key){
+  if (APP.fuSort.key === key) APP.fuSort.dir *= -1;
+  else { APP.fuSort.key = key; APP.fuSort.dir = 1; }
+  ['party','mobile','lastOutcome','outcomeDate','status','nextFollowupDate'].forEach(k=>{
+    const el = document.getElementById('sortIcon-fu-'+k); if (el) el.textContent = (k===key) ? (APP.fuSort.dir===1?'▲':'▼') : '';
+  });
+  renderFollowupsTable();
+}
+
+function computeFollowupKpiBase(){
+  const latestByBill = {};
+  (APP.followups || []).forEach(f=>{
+    const prev = latestByBill[f.billId];
+    if (!prev || new Date(f.timestamp) > new Date(prev.timestamp)) latestByBill[f.billId] = f;
+  });
+  return APP.bills.map(b=>{
+    const last = latestByBill[b.id];
+    return {
+      billId: b.id,
+      status: getDisplayStatus(b),
+      nextFollowupDate: last ? last.nextFollowupDate : ''
+    };
+  });
+}
+
+function computeFollowupQueue(){
+  return (APP.followups || []).map(f=>{
+    const bill = APP.bills.find(b => b.id === f.billId) || {};
+    const cfg = (APP.config || []).find(c => c['Customer / Party Name'] === bill.party);
+    return {
+      billId: f.billId,
+      party: bill.party || '',
+      mobile: cfg ? (cfg['Phone / Email'] || '') : '',
+      lastOutcome: f.outcome ? (f.outcome + (f.remarks ? ' — ' + f.remarks : '')) : (f.remarks || '(no remarks)'),
+      outcomeDate: f.actualDate,
+      status: bill.id ? getDisplayStatus(bill) : '',
+      overdueDays: bill.id ? getOverdueDays(bill) : '',
+      nextFollowupDate: f.nextFollowupDate
+    };
+  });
+}
+
+function applyFuSort(arr, sortState){
+  if (!sortState.key) return arr;
+  const key = sortState.key, dir = sortState.dir;
+  return [...arr].sort((a,b)=>{
+    let va = a[key], vb = b[key];
+    const na = Number(va), nb = Number(vb);
+    if (!isNaN(na) && !isNaN(nb) && va !== '' && vb !== '') { va = na; vb = nb; }
+    else if (!isNaN(Date.parse(va)) && !isNaN(Date.parse(vb)) && va && vb) { va = new Date(va); vb = new Date(vb); }
+    else { va = String(va||'').toLowerCase(); vb = String(vb||'').toLowerCase(); }
+    if (va < vb) return -1*dir;
+    if (va > vb) return 1*dir;
+    return 0;
+  });
+}
+
+function renderFuKpis(){
+  const queue = computeFollowupKpiBase();
+  const total = queue.length;
+  const overdue = queue.filter(q => q.status === 'OVERDUE').length;
+  const today = todayStr();
+  const dueToday = queue.filter(q => q.nextFollowupDate && String(q.nextFollowupDate).slice(0,10) === today).length;
+  document.getElementById('fuKpiRow').innerHTML = `
+    <div class="kpi-card kpi-blue"><div><div class="kpi-val">${total}</div><div class="kpi-label">Total Pending</div></div><div class="kpi-icon">📞</div></div>
+    <div class="kpi-card kpi-red"><div><div class="kpi-val">${overdue}</div><div class="kpi-label">Overdue Calls</div></div><div class="kpi-icon">⚠️</div></div>
+    <div class="kpi-card kpi-gold"><div><div class="kpi-val">${dueToday}</div><div class="kpi-label">Due Today</div></div><div class="kpi-icon">⏰</div></div>`;
+}
+
+function renderFollowupsTable(){
+  renderFuKpis();
+  const searchVal = (document.getElementById('fuGlobalSearch')?.value || '').toLowerCase();
+  const ffStatus = document.getElementById('ffStatus')?.value || '';
+  const ffNextFrom = document.getElementById('ffNextFrom')?.value || '';
+  const ffNextTo = document.getElementById('ffNextTo')?.value || '';
+
+  let filtered = computeFollowupQueue().filter(q => {
+    const rowText = [q.party, q.mobile, q.lastOutcome, fmtDate(q.outcomeDate), q.status, fmtDate(q.nextFollowupDate)]
+      .map(v => String(v ?? '').toLowerCase()).join(' | ');
+    const matchesGlobal = !searchVal || rowText.includes(searchVal);
+    const matchesStatus = !ffStatus || q.status === ffStatus;
+    const nextVal = q.nextFollowupDate ? String(q.nextFollowupDate).slice(0,10) : '';
+    const matchesNextFrom = !ffNextFrom || (nextVal && nextVal >= ffNextFrom);
+    const matchesNextTo = !ffNextTo || (nextVal && nextVal <= ffNextTo);
+    return matchesGlobal && matchesStatus && matchesNextFrom && matchesNextTo;
+  });
+  filtered = applyFuSort(filtered, APP.fuSort);
+  APP.fuFiltered = filtered;
+
+  const totalPages = Math.ceil(filtered.length / APP.fuPerPage) || 1;
+  if (APP.fuPage > totalPages) APP.fuPage = totalPages;
+  const start = (APP.fuPage - 1) * APP.fuPerPage;
+  const paginated = filtered.slice(start, start + APP.fuPerPage);
+
+  const tbody = document.querySelector('#followupTable tbody');
+  tbody.innerHTML = paginated.map(q=>`
+    <tr>
+      <td>${escapeHtml(q.party)}</td>
+      <td>${escapeHtml(q.mobile || '—')}</td>
+      <td>${escapeHtml(q.lastOutcome)}</td>
+      <td>${q.outcomeDate ? fmtDate(q.outcomeDate) : '—'}</td>
+      <td><span class="badge ${displayBadgeClass(q.status)}">${q.status}${q.overdueDays !== '' ? ' · ' + q.overdueDays + 'd' : ''}</span></td>
+      <td>${q.nextFollowupDate ? fmtDate(q.nextFollowupDate) : '—'}</td>
+    </tr>`).join('');
+
+  tbody.closest('.table-scroll').scrollTop = 0;
+  document.getElementById('fuPagination').innerHTML = `
+    <span>Showing ${filtered.length ? start + 1 : 0} to ${Math.min(start + APP.fuPerPage, filtered.length)} of ${filtered.length} entries</span>
+    <div style="display:flex; gap:6px;">
+      <button class="btn btn-sm btn-ghost" ${APP.fuPage === 1 ? 'disabled style="opacity:0.5"' : ''} onclick="APP.fuPage--; renderFollowupsTable();">Prev</button>
+      <span style="padding:6px 10px; font-weight:600;">Page ${APP.fuPage} of ${totalPages}</span>
+      <button class="btn btn-sm btn-ghost" ${APP.fuPage >= totalPages ? 'disabled style="opacity:0.5"' : ''} onclick="APP.fuPage++; renderFollowupsTable();">Next</button>
+    </div>
+  `;
+}
+
+function fmtDate(d){ 
+  if(!d) return ''; 
+  const dt = new Date(d); 
+  if (isNaN(dt)) return d;
+  return dt.toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&#039;');
+}
+
+function badgeClass(status){
+  if (status==='PAID') return 'badge-green';
+  if (status==='PARTIAL') return 'badge-blue';
+  return 'badge-gold';
+}
+
+function getDisplayStatus(b){
+  if (b.status === 'PAID') return 'RECEIVED';
+  if (!b.dueDate) return 'DUE';
+  const due = new Date(b.dueDate); due.setHours(0,0,0,0);
+  const today = new Date(); today.setHours(0,0,0,0);
+  return due < today ? 'OVERDUE' : 'DUE';
+}
+
+function getAgeingBucket(b){
+  const days = getOverdueDays(b);
+  if (days === '' ) return getDisplayStatus(b) === 'RECEIVED' ? 'Received' : 'Not Due';
+  if (days <= 30) return '1-30';
+  if (days <= 60) return '31-60';
+  if (days <= 90) return '61-90';
+  return '90+';
+}
+
+function getOverdueDays(b){
+  if (getDisplayStatus(b) !== 'OVERDUE') return '';
+  const due = new Date(b.dueDate); due.setHours(0,0,0,0);
+  const today = new Date(); today.setHours(0,0,0,0);
+  return Math.round((today - due) / 86400000);
+}
+
+function displayBadgeClass(displayStatus){
+  if (displayStatus === 'RECEIVED') return 'badge-green';
+  if (displayStatus === 'OVERDUE') return 'badge-red';
+  return 'badge-gold';
+}
+
+function getDashFilteredBills(){
+  const searchVal = (document.getElementById('dashGlobalSearch')?.value || '').toLowerCase();
+  const fParty = (document.getElementById('dfParty')?.value || '').toLowerCase();
+  const fDueFrom = document.getElementById('dfDueFrom')?.value || '';
+  const fDueTo = document.getElementById('dfDueTo')?.value || '';
+  return APP.bills.filter(b => {
+    const rowText = [b.party, b.billNo, b.orderId, fmtDate(b.billDate), b.billAmount, b.balanceAmount,
+      fmtDate(b.dueDate), getDisplayStatus(b), getOverdueDays(b), b.notes]
+      .map(v => String(v ?? '').toLowerCase()).join(' | ');
+    const matchesGlobal = !searchVal || rowText.includes(searchVal);
+    const matchesParty = !fParty || String(b.party||'').toLowerCase().includes(fParty);
+    const dueVal = b.dueDate ? String(b.dueDate).slice(0,10) : '';
+    const matchesDueFrom = !fDueFrom || (dueVal && dueVal >= fDueFrom);
+    const matchesDueTo = !fDueTo || (dueVal && dueVal <= fDueTo);
+    return matchesGlobal && matchesParty && matchesDueFrom && matchesDueTo;
+  });
+}
+
+function handleDashFilter(){ renderDashboard(); }
+
+function clearDashFilters(){
+  ['dfParty','dfDueFrom','dfDueTo'].forEach(id=>{ const el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('dashGlobalSearch').value = '';
+  renderDashboard();
+}
+
+function renderAgeingBreakdown(bills){
+  const buckets = ['Not Due','1-30','31-60','61-90','90+'];
+  const agg = {};
+  buckets.forEach(b=> agg[b] = { value: 0, count: 0 });
+  bills.forEach(b=>{
+    if (Number(b.balanceAmount) <= 0) return;
+    const bucket = getAgeingBucket(b);
+    if (!agg[bucket]) agg[bucket] = { value: 0, count: 0 };
+    agg[bucket].value += Number(b.balanceAmount) || 0;
+    agg[bucket].count += 1;
+  });
+  const totalOverdueValue = ['1-30','31-60','61-90','90+'].reduce((s,k)=> s + (agg[k] ? agg[k].value : 0), 0);
+  const totalOverdueCount = ['1-30','31-60','61-90','90+'].reduce((s,k)=> s + (agg[k] ? agg[k].count : 0), 0);
+  const tbody = document.querySelector('#ageingTable tbody');
+  tbody.innerHTML = buckets.map(b => `
+    <tr><td>${b === 'Not Due' ? 'Not Due' : 'Overdue ' + b + ' days'}</td><td>₹${(agg[b].value||0).toLocaleString('en-IN')}</td><td>${agg[b].count||0}</td></tr>
+  `).join('') + `<tr style="font-weight:700;"><td>TOTAL OVERDUE</td><td>₹${totalOverdueValue.toLocaleString('en-IN')}</td><td>${totalOverdueCount}</td></tr>`;
+}
+
+function renderCollectionSummary(bills){
+  const fullyPaid = bills.filter(b => b.status === 'PAID').length;
+  const overdueBills = bills.filter(b => getDisplayStatus(b) === 'OVERDUE').length;
+  const customersWithDues = new Set(bills.filter(b => Number(b.balanceAmount) > 0).map(b => b.party)).size;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const weekAhead = new Date(today); weekAhead.setDate(weekAhead.getDate() + 7);
+  const toChase = bills.filter(b => {
+    if (Number(b.balanceAmount) <= 0 || !b.dueDate) return false;
+    const due = new Date(b.dueDate); due.setHours(0,0,0,0);
+    return due <= weekAhead;
+  }).length;
+
+  document.getElementById('collectionKpiRow').innerHTML = `
+    <div class="kpi-card kpi-green"><div><div class="kpi-val">${fullyPaid}</div><div class="kpi-label">Bills Fully Paid</div></div><div class="kpi-icon">✅</div></div>
+    <div class="kpi-card kpi-gold"><div><div class="kpi-val">${customersWithDues}</div><div class="kpi-label">Customers With Dues</div></div><div class="kpi-icon">👥</div></div>
+    <div class="kpi-card kpi-blue"><div><div class="kpi-val">${toChase}</div><div class="kpi-label">Bills To Chase This Week</div></div><div class="kpi-icon">📞</div></div>
+  `;
+}
+
+function renderAgeingBreakdown(bills){
+  const buckets = ['Not Due','1-30','31-60','61-90','90+'];
+  const agg = {};
+  buckets.forEach(b=> agg[b] = { value: 0, count: 0 });
+  bills.forEach(b=>{
+    if (Number(b.balanceAmount) <= 0) return;
+    const bucket = getAgeingBucket(b);
+    if (!agg[bucket]) agg[bucket] = { value: 0, count: 0 };
+    agg[bucket].value += Number(b.balanceAmount) || 0;
+    agg[bucket].count += 1;
+  });
+  const totalOverdueValue = ['1-30','31-60','61-90','90+'].reduce((s,k)=> s + (agg[k] ? agg[k].value : 0), 0);
+  const totalOverdueCount = ['1-30','31-60','61-90','90+'].reduce((s,k)=> s + (agg[k] ? agg[k].count : 0), 0);
+  const tbody = document.querySelector('#ageingTable tbody');
+  tbody.innerHTML = buckets.map(b => `
+    <tr><td>${b === 'Not Due' ? 'Not Due' : 'Overdue ' + b + ' days'}</td><td>₹${(agg[b].value||0).toLocaleString('en-IN')}</td><td>${agg[b].count||0}</td></tr>
+  `).join('') + `<tr style="font-weight:700;"><td>TOTAL OVERDUE</td><td>₹${totalOverdueValue.toLocaleString('en-IN')}</td><td>${totalOverdueCount}</td></tr>`;
+}
+
+function renderCollectionSummary(bills){
+  const fullyPaid = bills.filter(b => b.status === 'PAID').length;
+  const overdueBills = bills.filter(b => getDisplayStatus(b) === 'OVERDUE').length;
+  const customersWithDues = new Set(bills.filter(b => Number(b.balanceAmount) > 0).map(b => b.party)).size;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const weekAhead = new Date(today); weekAhead.setDate(weekAhead.getDate() + 7);
+  const toChase = bills.filter(b => {
+    if (Number(b.balanceAmount) <= 0 || !b.dueDate) return false;
+    const due = new Date(b.dueDate); due.setHours(0,0,0,0);
+    return due <= weekAhead;
+  }).length;
+
+  document.getElementById('collectionKpiRow').innerHTML = `
+    <div class="kpi-card kpi-green"><div><div class="kpi-val">${fullyPaid}</div><div class="kpi-label">Bills Fully Paid</div></div><div class="kpi-icon">✅</div></div>
+    <div class="kpi-card kpi-gold"><div><div class="kpi-val">${customersWithDues}</div><div class="kpi-label">Customers With Dues</div></div><div class="kpi-icon">👥</div></div>
+    <div class="kpi-card kpi-blue"><div><div class="kpi-val">${toChase}</div><div class="kpi-label">Bills To Chase This Week</div></div><div class="kpi-icon">📞</div></div>
+  `;
+}
+
+function renderDashboard(){
+  const bills = getDashFilteredBills();
+  const total = bills.length;
+  const paidCount = bills.filter(b=>b.status==='PAID').length;
+  const partialCount = bills.filter(b=>b.status==='PARTIAL').length;
+  const pendingCount = bills.filter(b=>b.status==='PENDING').length;
+  
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const overdueCount = bills.filter(b=> {
+    if (b.status === 'PAID' || !b.dueDate) return false;
+    const dDate = new Date(b.dueDate);
+    dDate.setHours(0,0,0,0);
+    return dDate < today;
+  }).length;
+
+  const totalAmount = bills.reduce((s,b)=> s + (Number(b.billAmount)||0), 0);
+  const outstanding = bills.reduce((s,b)=> s + (Number(b.balanceAmount)||0), 0);
+  const collectedAmt = totalAmount - outstanding;
+
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi-card kpi-blue"><div><div class="kpi-val">${total}</div><div class="kpi-label">Total Bills</div></div><div class="kpi-icon">📄</div></div>
+    <div class="kpi-card kpi-gold"><div><div class="kpi-val">${pendingCount + partialCount}</div><div class="kpi-label">Pending / Partial</div></div><div class="kpi-icon">⏳</div></div>
+    <div class="kpi-card kpi-red"><div><div class="kpi-val" style="color:var(--accent3)">${overdueCount}</div><div class="kpi-label">Overdue Bills</div></div><div class="kpi-icon">⚠️</div></div>
+    <div class="kpi-card kpi-green"><div><div class="kpi-val">₹${outstanding.toLocaleString('en-IN')}</div><div class="kpi-label">Outstanding Amt</div></div><div class="kpi-icon">💰</div></div>`;
+
+  renderAgeingBreakdown(bills);
+  renderCollectionSummary(bills);
+
+  // Render Visual Progress Bars (Graph Representation)
+  const pPaid = total > 0 ? (paidCount / total) * 100 : 0;
+  const pPartial = total > 0 ? (partialCount / total) * 100 : 0;
+  const pPending = total > 0 ? (pendingCount / total) * 100 : 0;
+  const pOverdue = total > 0 ? (overdueCount / total) * 100 : 0;
+
+  const cPaid = '#0ab87c', cPartial = '#2a6496', cPending = '#d4820a', cOverdue = '#c0392b';
+  let acc = 0;
+  const seg = (pct, color) => { const s = acc; acc += pct; return `${color} ${s}% ${acc}%`; };
+  const gradient = total ? [
+    seg(pPaid, cPaid), seg(pPartial, cPartial), seg(pPending, cPending), seg(pOverdue, cOverdue)
+  ].join(', ') : 'rgba(15,23,42,.08) 0% 100%';
+
+  const donutTitle = `Fully Received: ${paidCount} (${pPaid.toFixed(1)}%)\nPartially Received: ${partialCount} (${pPartial.toFixed(1)}%)\nPending: ${pendingCount} (${pPending.toFixed(1)}%)\nOverdue: ${overdueCount} (${pOverdue.toFixed(1)}%)`;
+  document.getElementById('statusBarChart').innerHTML = `
+    <div class="donut-wrap">
+      <div class="donut-chart" title="${donutTitle}" style="background:conic-gradient(${gradient});">
+        <div class="donut-center"><div class="dc-val">${total}</div><div class="dc-label">Total Bills</div></div>
+      </div>
+      <div class="donut-legend">
+        <div class="donut-legend-row">
+          <span><span class="donut-dot" style="background:${cPaid}"></span>Fully Received</span>
+          <div class="donut-bar-track"><div class="donut-bar-fill" style="width:${pPaid}%;background:${cPaid}"></div></div>
+          <strong>${paidCount} (${pPaid.toFixed(1)}%)</strong>
+        </div>
+        <div class="donut-legend-row">
+          <span><span class="donut-dot" style="background:${cPartial}"></span>Partially Received</span>
+          <div class="donut-bar-track"><div class="donut-bar-fill" style="width:${pPartial}%;background:${cPartial}"></div></div>
+          <strong>${partialCount} (${pPartial.toFixed(1)}%)</strong>
+        </div>
+        <div class="donut-legend-row">
+          <span><span class="donut-dot" style="background:${cPending}"></span>Pending</span>
+          <div class="donut-bar-track"><div class="donut-bar-fill" style="width:${pPending}%;background:${cPending}"></div></div>
+          <strong>${pendingCount} (${pPending.toFixed(1)}%)</strong>
+        </div>
+        <div class="donut-legend-row">
+          <span><span class="donut-dot" style="background:${cOverdue}"></span>Overdue</span>
+          <div class="donut-bar-track"><div class="donut-bar-fill" style="width:${pOverdue}%;background:${cOverdue}"></div></div>
+          <strong>${overdueCount} (${pOverdue.toFixed(1)}%)</strong>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('quickInsights').innerHTML = `
+    <div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(26,74,110,0.08); padding-bottom:8px;">
+      <span>Total Billed Amount:</span> <strong>₹${totalAmount.toLocaleString('en-IN')}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(26,74,110,0.08); padding-bottom:8px;">
+      <span>Total Collected:</span> <strong style="color:var(--accent4)">₹${collectedAmt.toLocaleString('en-IN')}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; padding-bottom:4px;">
+      <span>Collection Efficiency:</span> <strong style="color:var(--accent2)">${totalAmount > 0 ? ((collectedAmt/totalAmount)*100).toFixed(1) : 0}%</strong>
+    </div>
+  `;
+  
+  const tbody = document.querySelector('#dashTable tbody');
+  tbody.innerHTML = applySort(bills, APP.dashSort).slice(0,8).map(b=>`
+    <tr><td>${escapeHtml(b.party)}</td><td>${escapeHtml(b.billNo)}</td><td>₹${Number(b.billAmount || 0).toLocaleString('en-IN')}</td><td>${fmtDate(b.dueDate)}</td>
+    <td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td>
+    <td>${getOverdueDays(b) !== '' ? getOverdueDays(b) + ' days' : '—'}</td></tr>`).join('');
+}
+
+function resetBillForm(){
+  ['bParty','bBillNo','bAmount','bDueDate','bNotes'].forEach(id=> document.getElementById(id).value = '');
+  document.getElementById('bBillDate').value = todayStr();
+  recalcBDueDate();
+}
+
+function openBillModal(){ document.getElementById('billModalOverlay').classList.add('show'); resetBillForm(); }
+function closeBillModal(){ document.getElementById('billModalOverlay').classList.remove('show'); resetBillForm(); }
+
+function saveBill(){
+  const payload = {
+    party: val('bParty'), billNo: val('bBillNo'), billDate: val('bBillDate'),
+    billAmount: val('bAmount'), dueDate: val('bDueDate'), notes: val('bNotes'),
+    enteredBy: APP.user.id
+  };
+  setBtnLoading('bSaveBtn', true, 'Save');
+  google.script.run.withSuccessHandler(res=>{
+    setBtnLoading('bSaveBtn', false);
+    if (!res || !res.ok) return alert((res && res.error) || 'No response from server');
+    closeBillModal(); resetBillForm(); loadBills();
+  }).withFailureHandler(err=>{
+    setBtnLoading('bSaveBtn', false);
+    alert(err.message);
+  }).api('addBill', payload);
+}
+
+function openPayModal(billId){
+  APP.activeBillId = billId;
+  APP.pCreditUsed = 0;
+  document.getElementById('payModalOverlay').classList.add('show');
+  resetPayForm();
+  document.getElementById('pDate').value = todayStr();
+  const bill = APP.bills.find(b=>b.id===billId);
+  const balance = bill ? Number(bill.balanceAmount) || 0 : 0;
+  document.getElementById('pAmount').max = balance;
+  const cfg = bill ? (APP.config || []).find(c => c['Customer / Party Name'] === bill.party) : null;
+  const credit = Number(cfg && cfg['Credit Balance']) || 0;
+  document.getElementById('pCreditRow').style.display = credit > 0 ? 'flex' : 'none';
+  document.getElementById('pCreditAmt').textContent = credit.toLocaleString('en-IN');
+}
+
+function clampPAmount(){
+  const bill = APP.bills.find(b=>b.id===APP.activeBillId);
+  const balance = bill ? Number(bill.balanceAmount) || 0 : 0;
+  const amt = Number(val('pAmount')) || 0;
+  if (amt > balance) document.getElementById('pAmount').value = balance;
+}
+
+function closePayModal(){ document.getElementById('payModalOverlay').classList.remove('show'); resetPayForm(); }
+function resetPayForm(){
+  ['pAmount','pRef','pChequeNo'].forEach(id=> document.getElementById(id).value = '');
+  document.getElementById('pDate').value = todayStr();
+  document.getElementById('pMode').value = '';
+  document.getElementById('pChequeNoGroup').style.display = 'none';
+  APP.pCreditUsed = 0;
+}
+
+function togglePModeFields(){
+  document.getElementById('pChequeNoGroup').style.display = (val('pMode') === 'Cheque') ? '' : 'none';
+  if (val('pMode') !== 'Cheque') document.getElementById('pChequeNo').value = '';
+}
+
+function useCreditInPayment(){
+  const bill = APP.bills.find(b=>b.id===APP.activeBillId);
+  const cfg = bill ? (APP.config || []).find(c => c['Customer / Party Name'] === bill.party) : null;
+  const credit = Number(cfg && cfg['Credit Balance']) || 0;
+  const current = Number(val('pAmount')) || 0;
+  document.getElementById('pAmount').value = current + credit;
+  APP.pCreditUsed = credit;
+}
+
+function savePayment(){
+  const billChk = APP.bills.find(b=>b.id===APP.activeBillId);
+  const balanceChk = billChk ? Number(billChk.balanceAmount) || 0 : 0;
+  if (Number(val('pAmount')) > balanceChk) return alert('Amount Received cannot exceed the remaining balance of ₹' + balanceChk.toLocaleString('en-IN'));
+  const payload = {
+    billId: APP.activeBillId, amountPaid: val('pAmount'), paymentDate: val('pDate'),
+    mode: val('pMode'), refNo: val('pRef'), chequeNo: val('pMode') === 'Cheque' ? val('pChequeNo') : '',
+    enteredBy: APP.user.id,
+    creditUsed: APP.pCreditUsed || 0, party: (APP.bills.find(b=>b.id===APP.activeBillId)||{}).party
+  };
+  setBtnLoading('pSaveBtn', true, 'Save');
+  google.script.run.withSuccessHandler(res=>{
+    setBtnLoading('pSaveBtn', false);
+    if (!res || !res.ok) return alert((res && res.error) || 'No response from server');
+    closePayModal(); resetPayForm(); loadBills();
+  }).withFailureHandler(err=>{
+    setBtnLoading('pSaveBtn', false);
+    alert(err.message);
+  }).api('addPaymentLog', payload);
+}
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function selectOutcome(btn){
+  document.querySelectorAll('#fuOutcomeGrid .outcome-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('fuOutcome').value = btn.dataset.val;
+}
+
+function resetFuForm(){
+  document.getElementById('fuPlanned').value = '';
+  document.getElementById('fuActual').value = todayStr();
+  document.getElementById('fuRemarks').value = '';
+  document.getElementById('fuNext').value = '';
+  document.getElementById('fuOutcome').value = '';
+  document.querySelectorAll('#fuOutcomeGrid .outcome-btn').forEach(b => b.classList.remove('active'));
+}
+
+function openFuModal(billId){
+  APP.activeBillId = billId;
+  resetFuForm();
+  document.getElementById('fuBillId').value = billId;
+  const bill = APP.bills.find(b=>b.id===billId);
+  document.getElementById('fuPartyLabel').textContent = bill ? `${bill.party} (${bill.billNo})` : billId;
+
+  const cfg = bill ? (APP.config || []).find(c => c['Customer / Party Name'] === bill.party) : null;
+  const phone = cfg ? (cfg['Phone / Email'] || '—') : '—';
+  const bal = bill ? Number(bill.balanceAmount) || 0 : 0;
+  const amt = bill ? Number(bill.billAmount) || 0 : 0;
+  const paid = amt - bal;
+  const modes = [...new Set((APP.paymentLogs || []).filter(l=>l.billId===billId).map(l=>l.mode).filter(Boolean))];
+
+  document.getElementById('fuInfoGrid').innerHTML = `
+    <div class="info-chip"><label>Mobile / Email</label><div class="info-val">${escapeHtml(phone)}</div></div>
+    <div class="info-chip"><label>Bill Amount</label><div class="info-val">₹${amt.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Credit Days</label><div class="info-val">${bill ? escapeHtml(fmtCreditDays(bill.creditDays)) : '—'}</div></div>
+    <div class="info-chip"><label>Payment Terms</label><div class="info-val">${bill ? escapeHtml(fmtTerms(bill.paymentTerms)) : '—'}</div></div>
+    <div class="info-chip"><label>Due Date</label><div class="info-val">${bill ? fmtDate(bill.dueDate) : '—'}</div></div>
+    <div class="info-chip"><label>Balance Due</label><div class="info-val">₹${bal.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Received</label><div class="info-val">₹${paid.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Mode(s) Used</label><div class="info-val">${modes.length ? escapeHtml(modes.join(', ')) : '—'}</div></div>
+    <div class="info-chip"><label>Status</label><div class="info-val">${bill ? getDisplayStatus(bill) : '—'}</div></div>
+  `;
+  loadLastOrders('fuLastOrders', bill ? bill.party : '');
+
+  document.getElementById('fuModalOverlay').classList.add('show');
+  document.getElementById('fuHistoryList').style.display = 'none';
+  document.getElementById('fuHistoryArrow').textContent = '▸';
+  document.getElementById('fuPaymentLogsList').style.display = 'none';
+  document.getElementById('fuPaymentArrow').textContent = '▸';
+  setBtnLoading('fuSaveBtn', true, 'Save');
+  google.script.run.withSuccessHandler(res=>{
+    setBtnLoading('fuSaveBtn', false);
+    const logs = (res && res.ok) ? res.data : [];
+    const sorted = logs.sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
+    const lastFu = sorted[0];
+    const planned = (lastFu && lastFu.nextFollowupDate) ? lastFu.nextFollowupDate : (bill ? bill.billDate : '');
+    document.getElementById('fuPlanned').value = planned ? String(planned).slice(0,10) : '';
+
+    const historyEl = document.getElementById('fuHistoryList');
+    historyEl.innerHTML = sorted.length ? sorted.map(f => `
+      <div class="history-item">
+        <div class="history-date">${fmtDate(f.actualDate)} — ${escapeHtml(f.enteredBy || '')}</div>
+        ${escapeHtml(f.remarks || '(no remarks)')}${f.nextFollowupDate ? ' — next: ' + fmtDate(f.nextFollowupDate) : ''}
+      </div>`).join('') : '<div style="font-size:.82rem;color:var(--text-3);">No previous follow-ups logged — this is the first call.</div>';
+  }).withFailureHandler(err=>{
+    setBtnLoading('fuSaveBtn', false);
+    alert('Could not load follow-up history: ' + err.message);
+  }).api('getFollowupLogs', { billId });
+
+  google.script.run.withSuccessHandler(res=>{
+    const payLogs = (res && res.ok) ? res.data : [];
+    const sortedPay = payLogs.sort((a,b)=> new Date(b.paymentDate)-new Date(a.paymentDate));
+    const payEl = document.getElementById('fuPaymentLogsList');
+    payEl.innerHTML = sortedPay.length
+      ? '<table style="width:100%;"><thead><tr><th style="font-size:.72rem;">Date</th><th style="font-size:.72rem;">Amount</th><th style="font-size:.72rem;">Mode</th><th style="font-size:.72rem;">Cheque No.</th><th style="font-size:.72rem;">Ref No.</th></tr></thead><tbody>' +
+        sortedPay.map(p => `<tr><td style="font-size:.8rem;">${fmtDate(p.paymentDate)}</td><td style="font-size:.8rem;">₹${Number(p.amountPaid||0).toLocaleString('en-IN')}</td><td style="font-size:.8rem;">${escapeHtml(p.mode)}</td><td style="font-size:.8rem;">${escapeHtml(p.chequeNo)}</td><td style="font-size:.8rem;">${escapeHtml(p.refNo)}</td></tr>`).join('') +
+        '</tbody></table>'
+      : '<div style="font-size:.82rem;color:var(--text-3);">No payments logged yet.</div>';
+  }).withFailureHandler(err=>{
+    document.getElementById('fuPaymentLogsList').innerHTML = '<div style="font-size:.82rem;color:var(--accent3);">Error loading payment logs: '+err.message+'</div>';
+  }).api('getPaymentLogs', { billId });
+}
+function loadJournals(){
+  google.script.run.withSuccessHandler(res=>{
+    if (res && res.ok) APP.journals = res.data;
+  }).withFailureHandler(err=>{
+    console.error('getJournals FAILED:', err.message, err);
+  }).api('getJournals', {});
+}
+
+function renderJournals(containerId, party){
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const p = String(party || '').trim().toLowerCase();
+  const rows = (APP.journals || []).filter(j => j.party.toLowerCase() === p)
+    .sort((a,b) => String(b.date).localeCompare(String(a.date)));
+  if (!rows.length){
+    el.innerHTML = '<div style="font-size:.82rem;color:var(--text-3);">No journal entries for this party.</div>';
+    return;
+  }
+  el.innerHTML = `<div class="table-wrap"><table style="width:100%;"><thead><tr>
+      <th>Date</th><th>Voucher No</th><th>Dr / Cr</th><th>Amount</th><th>Reason</th><th>Narration</th>
+    </tr></thead><tbody>` +
+    rows.map(j => `<tr>
+      <td>${fmtDate(j.date)}</td>
+      <td>${escapeHtml(j.voucherNo)}</td>
+      <td><span class="badge ${j.type === 'Cr' ? 'badge-green' : 'badge-red'}">${j.type === 'Cr' ? 'Cr – reduces due' : 'Dr – adds to due'}</span></td>
+      <td>₹${Number(j.amount).toLocaleString('en-IN')}</td>
+      <td>${escapeHtml(j.reason)}</td>
+      <td>${escapeHtml(j.narration)}</td>
+    </tr>`).join('') + '</tbody></table></div>';
+}
+
+function loadLastOrders(containerId, party){
+  renderJournals(containerId.replace('LastOrders', 'Journals'), party);
+  const el = document.getElementById(containerId);
+  const empty = '<div style="font-size:.82rem;color:var(--text-3);">No dispatched orders found for this party.</div>';
+  if (!party){ el.innerHTML = empty; return; }
+  el.innerHTML = '<div style="font-size:.82rem;color:var(--text-3);">Loading...</div>';
+  const th = 'style="font-size:.72rem;"';
+  const td = 'style="font-size:.8rem;vertical-align:top;"';
+  const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  google.script.run.withSuccessHandler(res=>{
+    const orders = (res && res.ok) ? res.data : [];
+    if (!orders.length){ el.innerHTML = empty; return; }
+    el.innerHTML = `<div class="table-wrap"><table style="width:100%;"><thead><tr>
+        <th ${th}>Date</th><th ${th}>Invoice No</th><th ${th}>SKU / Product</th><th ${th}>Qty Dispatched</th><th ${th}>Rate</th><th ${th}>Bill Value (Incl. GST)</th>
+      </tr></thead><tbody>` +
+      orders.map(o => {
+        const n = o.items.length || 1;
+        const items = o.items.length ? o.items : [{ product:'', sku:'', qty:'', uom:'', rate:'' }];
+        return items.map((it, idx) => `<tr>
+          ${idx === 0 ? `<td ${td} rowspan="${n}">${fmtDate(o.date)}</td><td ${td} rowspan="${n}">${escapeHtml(o.invoiceNo)}</td>` : ''}
+          <td ${td}>${escapeHtml(it.product)}<div style="font-size:.68rem;color:var(--text-3);">${escapeHtml(it.sku)}</div></td>
+          <td ${td}>${it.qty} ${escapeHtml(it.uom)}</td>
+          <td ${td}>${inr(it.rate)}</td>
+          ${idx === 0 ? `<td ${td} rowspan="${n}"><strong>${inr(o.amount)}</strong></td>` : ''}
+        </tr>`).join('');
+      }).join('') + '</tbody></table></div>';
+  }).withFailureHandler(err=>{
+    el.innerHTML = '<div style="font-size:.82rem;color:var(--accent3);">Error loading orders: ' + err.message + '</div>';
+  }).api('getLastOrders', { party, limit: 3 });
+}
+
+function closeFuModal(){ document.getElementById('fuModalOverlay').classList.remove('show'); resetFuForm(); }
+
+function toggleFuSection(listId, arrowId){
+  const el = document.getElementById(listId);
+  const arrow = document.getElementById(arrowId);
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : '';
+  arrow.textContent = open ? '▸' : '▾';
+}
+
+function openViewModal(billId){
+  const bill = APP.bills.find(b=>b.id===billId);
+  document.getElementById('viewBillLabel').textContent = bill ? `${bill.party} (${bill.billNo})` : billId;
+  document.getElementById('viewModalOverlay').classList.add('show');
+  document.getElementById('viewHistoryList').style.display = 'none';
+  document.getElementById('viewHistoryArrow').textContent = '▸';
+  document.getElementById('viewPaymentLogsList').style.display = 'none';
+  document.getElementById('viewPaymentArrow').textContent = '▸';
+
+  const cfg = bill ? (APP.config || []).find(c => c['Customer / Party Name'] === bill.party) : null;
+  const phone = cfg ? (cfg['Phone / Email'] || '—') : '—';
+  const bal = bill ? Number(bill.balanceAmount) || 0 : 0;
+  const amt = bill ? Number(bill.billAmount) || 0 : 0;
+  const paid = amt - bal;
+  const modes = [...new Set((APP.paymentLogs || []).filter(l=>l.billId===billId).map(l=>l.mode).filter(Boolean))];
+  document.getElementById('viewInfoGrid').innerHTML = `
+    <div class="info-chip"><label>Mobile / Email</label><div class="info-val">${escapeHtml(phone)}</div></div>
+    <div class="info-chip"><label>Bill Amount</label><div class="info-val">₹${amt.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Credit Days</label><div class="info-val">${bill ? escapeHtml(fmtCreditDays(bill.creditDays)) : '—'}</div></div>
+    <div class="info-chip"><label>Payment Terms</label><div class="info-val">${bill ? escapeHtml(fmtTerms(bill.paymentTerms)) : '—'}</div></div>
+    <div class="info-chip"><label>Due Date</label><div class="info-val">${bill ? fmtDate(bill.dueDate) : '—'}</div></div>
+    <div class="info-chip"><label>Balance Due</label><div class="info-val">₹${bal.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Received</label><div class="info-val">₹${paid.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Mode(s) Used</label><div class="info-val">${modes.length ? escapeHtml(modes.join(', ')) : '—'}</div></div>
+    <div class="info-chip"><label>Status</label><div class="info-val">${bill ? getDisplayStatus(bill) : '—'}</div></div>
+  `;
+
+  loadLastOrders('viewLastOrders', bill ? bill.party : '');
+  document.getElementById('viewHistoryList').innerHTML = '<div style="font-size:.82rem;color:var(--text-3);">Loading...</div>';
+  google.script.run.withSuccessHandler(res=>{
+    const logs = (res && res.ok) ? res.data : [];
+    const sorted = logs.sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
+    const historyEl = document.getElementById('viewHistoryList');
+    historyEl.innerHTML = sorted.length ? sorted.map(f => `
+      <div class="history-item">
+        <div class="history-date">${fmtDate(f.actualDate)} — ${escapeHtml(f.enteredBy || '')}</div>
+        ${escapeHtml(f.remarks || '(no remarks)')}${f.nextFollowupDate ? ' — next: ' + fmtDate(f.nextFollowupDate) : ''}
+      </div>`).join('') : '<div style="font-size:.82rem;color:var(--text-3);">No follow-ups logged yet.</div>';
+  }).withFailureHandler(err=>{
+    document.getElementById('viewHistoryList').innerHTML = '<div style="font-size:.82rem;color:var(--accent3);">Error: '+err.message+'</div>';
+  }).api('getFollowupLogs', { billId });
+
+  document.getElementById('viewPaymentLogsList').innerHTML = '<div style="font-size:.82rem;color:var(--text-3);">Loading...</div>';
+  google.script.run.withSuccessHandler(res=>{
+    const payLogs = (res && res.ok) ? res.data : [];
+    const sortedPay = payLogs.sort((a,b)=> new Date(b.paymentDate)-new Date(a.paymentDate));
+    const payEl = document.getElementById('viewPaymentLogsList');
+    payEl.innerHTML = sortedPay.length
+      ? '<table style="width:100%;"><thead><tr><th style="font-size:.72rem;">Date</th><th style="font-size:.72rem;">Amount</th><th style="font-size:.72rem;">Mode</th><th style="font-size:.72rem;">Cheque No.</th><th style="font-size:.72rem;">Ref No.</th></tr></thead><tbody>' +
+        sortedPay.map(p => `<tr><td style="font-size:.8rem;">${fmtDate(p.paymentDate)}</td><td style="font-size:.8rem;">₹${Number(p.amountPaid||0).toLocaleString('en-IN')}</td><td style="font-size:.8rem;">${escapeHtml(p.mode)}</td><td style="font-size:.8rem;">${escapeHtml(p.chequeNo)}</td><td style="font-size:.8rem;">${escapeHtml(p.refNo)}</td></tr>`).join('') +
+        '</tbody></table>'
+      : '<div style="font-size:.82rem;color:var(--text-3);">No payments logged yet.</div>';
+  }).withFailureHandler(err=>{
+    document.getElementById('viewPaymentLogsList').innerHTML = '<div style="font-size:.82rem;color:var(--accent3);">Error: '+err.message+'</div>';
+  }).api('getPaymentLogs', { billId });
+}
+function closeViewModal(){ document.getElementById('viewModalOverlay').classList.remove('show'); }
+
+function openPartyViewModal(party){
+  document.getElementById('pvPartyLabel').textContent = party;
+  document.getElementById('partyViewModalOverlay').classList.add('show');
+  document.getElementById('pvHistoryList').style.display = 'none';
+  document.getElementById('pvHistoryArrow').textContent = '▸';
+  document.getElementById('pvPaymentLogsList').style.display = 'none';
+  document.getElementById('pvPaymentArrow').textContent = '▸';
+
+  const partyBills = APP.bills.filter(b => b.party === party);
+  const billIds = partyBills.map(b => b.id);
+  const cfg = (APP.config || []).find(c => c['Customer / Party Name'] === party);
+  const billed = partyBills.reduce((s,b)=> s + (Number(b.billAmount)||0), 0);
+  const balance = partyBills.reduce((s,b)=> s + (Number(b.balanceAmount)||0), 0);
+  const credit = cfg ? (Number(cfg['Credit Balance']) || 0) : 0;
+
+  document.getElementById('pvInfoGrid').innerHTML = `
+    <div class="info-chip"><label>Mobile / Email</label><div class="info-val">${escapeHtml(cfg ? (cfg['Phone / Email'] || '—') : '—')}</div></div>
+    <div class="info-chip"><label>Total Bills</label><div class="info-val">${partyBills.length}</div></div>
+    <div class="info-chip"><label>Billed</label><div class="info-val">₹${billed.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Received</label><div class="info-val">₹${(billed-balance).toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Credit Days</label><div class="info-val">${escapeHtml(fmtCreditDays((latestBillOf(party) || {}).creditDays))}</div></div>
+    <div class="info-chip"><label>Payment Terms</label><div class="info-val">${escapeHtml(fmtTerms((latestBillOf(party) || {}).paymentTerms))}</div></div>
+    <div class="info-chip"><label>Balance</label><div class="info-val">₹${balance.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Credit</label><div class="info-val">${credit ? '₹'+credit.toLocaleString('en-IN') : '—'}</div></div>
+  `;
+
+  loadLastOrders('pvLastOrders', party);
+  const logs = (APP.followups || []).filter(f => billIds.indexOf(f.billId) > -1).sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
+  document.getElementById('pvHistoryList').innerHTML = logs.length ? logs.map(f=>{
+    const b = partyBills.find(x=>x.id===f.billId);
+    return `<div class="history-item">
+        <div class="history-date">${fmtDate(f.actualDate)} — Bill ${escapeHtml(b ? b.billNo : f.billId)} — ${escapeHtml(f.enteredBy || '')}</div>
+        ${escapeHtml(f.remarks || '(no remarks)')}${f.nextFollowupDate ? ' — next: ' + fmtDate(f.nextFollowupDate) : ''}
+      </div>`;
+  }).join('') : '<div style="font-size:.82rem;color:var(--text-3);">No follow-ups logged yet.</div>';
+
+  const payLogs = (APP.paymentLogs || []).filter(p => billIds.indexOf(p.billId) > -1).sort((a,b)=> new Date(b.paymentDate)-new Date(a.paymentDate));
+  document.getElementById('pvPaymentLogsList').innerHTML = payLogs.length
+    ? '<table style="width:100%;"><thead><tr><th style="font-size:.72rem;">Bill No</th><th style="font-size:.72rem;">Date</th><th style="font-size:.72rem;">Amount</th><th style="font-size:.72rem;">Mode</th><th style="font-size:.72rem;">Cheque No.</th><th style="font-size:.72rem;">Ref No.</th></tr></thead><tbody>' +
+      payLogs.map(p=>{
+        const b = partyBills.find(x=>x.id===p.billId);
+        return `<tr><td style="font-size:.8rem;">${escapeHtml(b ? b.billNo : p.billId)}</td><td style="font-size:.8rem;">${fmtDate(p.paymentDate)}</td><td style="font-size:.8rem;">₹${Number(p.amountPaid||0).toLocaleString('en-IN')}</td><td style="font-size:.8rem;">${escapeHtml(p.mode)}</td><td style="font-size:.8rem;">${escapeHtml(p.chequeNo)}</td><td style="font-size:.8rem;">${escapeHtml(p.refNo)}</td></tr>`;
+      }).join('') + '</tbody></table>'
+    : '<div style="font-size:.82rem;color:var(--text-3);">No payments logged yet.</div>';
+}
+function closePartyViewModal(){ document.getElementById('partyViewModalOverlay').classList.remove('show'); }
+
+function openPartyFollowup(party){
+  const partyBills = APP.bills.filter(b => b.party === party);
+  if (!partyBills.length) return alert('No bills found for this party.');
+  const unpaid = partyBills.filter(b => Number(b.balanceAmount) > 0).sort((a,b)=> new Date(a.billDate)-new Date(b.billDate));
+  const target = unpaid.length ? unpaid[0] : partyBills.sort((a,b)=> new Date(b.billDate)-new Date(a.billDate))[0];
+
+  APP.activeBillId = target.id;
+  resetFuForm();
+  document.getElementById('fuBillId').value = target.id;
+  document.getElementById('fuPartyLabel').textContent = party;
+  document.getElementById('fuModalOverlay').classList.add('show');
+  document.getElementById('fuHistoryList').style.display = 'none';
+  document.getElementById('fuHistoryArrow').textContent = '▸';
+  document.getElementById('fuPaymentLogsList').style.display = 'none';
+  document.getElementById('fuPaymentArrow').textContent = '▸';
+
+  const billIds = partyBills.map(b => b.id);
+  const cfg = (APP.config || []).find(c => c['Customer / Party Name'] === party);
+  const billed = partyBills.reduce((s,b)=> s + (Number(b.billAmount)||0), 0);
+  const balance = partyBills.reduce((s,b)=> s + (Number(b.balanceAmount)||0), 0);
+  const credit = cfg ? (Number(cfg['Credit Balance']) || 0) : 0;
+
+  document.getElementById('fuInfoGrid').innerHTML = `
+    <div class="info-chip"><label>Mobile / Email</label><div class="info-val">${escapeHtml(cfg ? (cfg['Phone / Email'] || '—') : '—')}</div></div>
+    <div class="info-chip"><label>Total Bills</label><div class="info-val">${partyBills.length}</div></div>
+    <div class="info-chip"><label>Billed</label><div class="info-val">₹${billed.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Received</label><div class="info-val">₹${(billed-balance).toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Credit Days</label><div class="info-val">${escapeHtml(fmtCreditDays((latestBillOf(party) || {}).creditDays))}</div></div>
+    <div class="info-chip"><label>Payment Terms</label><div class="info-val">${escapeHtml(fmtTerms((latestBillOf(party) || {}).paymentTerms))}</div></div>
+    <div class="info-chip"><label>Balance</label><div class="info-val">₹${balance.toLocaleString('en-IN')}</div></div>
+    <div class="info-chip"><label>Credit</label><div class="info-val">${credit ? '₹'+credit.toLocaleString('en-IN') : '—'}</div></div>
+  `;
+
+  const logs = (APP.followups || []).filter(f => billIds.indexOf(f.billId) > -1).sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
+  const lastFu = logs[0];
+  const planned = (lastFu && lastFu.nextFollowupDate) ? lastFu.nextFollowupDate : target.billDate;
+  loadLastOrders('fuLastOrders', party);
+  document.getElementById('fuPlanned').value = planned ? String(planned).slice(0,10) : '';
+
+  document.getElementById('fuHistoryList').innerHTML = logs.length ? logs.map(f=>{
+    const b = partyBills.find(x=>x.id===f.billId);
+    return `<div class="history-item">
+        <div class="history-date">${fmtDate(f.actualDate)} — Bill ${escapeHtml(b ? b.billNo : f.billId)} — ${escapeHtml(f.enteredBy || '')}</div>
+        ${escapeHtml(f.remarks || '(no remarks)')}${f.nextFollowupDate ? ' — next: ' + fmtDate(f.nextFollowupDate) : ''}
+      </div>`;
+  }).join('') : '<div style="font-size:.82rem;color:var(--text-3);">No follow-ups logged yet.</div>';
+
+  const payLogs = (APP.paymentLogs || []).filter(p => billIds.indexOf(p.billId) > -1).sort((a,b)=> new Date(b.paymentDate)-new Date(a.paymentDate));
+  document.getElementById('fuPaymentLogsList').innerHTML = payLogs.length
+    ? '<table style="width:100%;"><thead><tr><th style="font-size:.72rem;">Bill No</th><th style="font-size:.72rem;">Date</th><th style="font-size:.72rem;">Amount</th><th style="font-size:.72rem;">Mode</th><th style="font-size:.72rem;">Cheque No.</th><th style="font-size:.72rem;">Ref No.</th></tr></thead><tbody>' +
+      payLogs.map(p=>{
+        const b = partyBills.find(x=>x.id===p.billId);
+        return `<tr><td style="font-size:.8rem;">${escapeHtml(b ? b.billNo : p.billId)}</td><td style="font-size:.8rem;">${fmtDate(p.paymentDate)}</td><td style="font-size:.8rem;">₹${Number(p.amountPaid||0).toLocaleString('en-IN')}</td><td style="font-size:.8rem;">${escapeHtml(p.mode)}</td><td style="font-size:.8rem;">${escapeHtml(p.chequeNo)}</td><td style="font-size:.8rem;">${escapeHtml(p.refNo)}</td></tr>`;
+      }).join('') + '</tbody></table>'
+    : '<div style="font-size:.82rem;color:var(--text-3);">No payments logged yet.</div>';
+}
+
+function openPayPartyModal(party){
+  APP.activeParty = party;
+  APP.ppAllocations = [];
+  APP.ppLeftover = 0;
+  APP.ppCreditUsed = 0;
+  document.getElementById('ppPartyLabel').textContent = party;
+  document.getElementById('ppAmount').value = '';
+  document.getElementById('ppDate').value = todayStr();
+  document.getElementById('ppRefNo').value = '';
+  document.getElementById('ppChequeNo').value = '';
+  document.getElementById('ppChequeNoGroup').style.display = 'none';
+  document.getElementById('ppAllocationArea').innerHTML = '<div style="font-size:0.85rem;color:var(--text-2);">Enter an amount to see the bill-wise allocation.</div>';
+  document.getElementById('ppLeftoverNote').textContent = '';
+  const cfg = (APP.config || []).find(c => c['Customer / Party Name'] === party);
+  document.getElementById('ppMode').value = '';
+  const credit = Number(cfg && cfg['Credit Balance']) || 0;
+  document.getElementById('ppCreditRow').style.display = credit > 0 ? 'flex' : 'none';
+  document.getElementById('ppCreditAmt').textContent = credit.toLocaleString('en-IN');
+  document.getElementById('payPartyModalOverlay').classList.add('show');
+}
+
+function useCreditInPayParty(){
+  const cfg = (APP.config || []).find(c => c['Customer / Party Name'] === APP.activeParty);
+  const credit = Number(cfg && cfg['Credit Balance']) || 0;
+  const current = Number(val('ppAmount')) || 0;
+  document.getElementById('ppAmount').value = current + credit;
+  APP.ppCreditUsed = credit;
+  recalcPartyAllocation();
+}
+function togglePpModeFields(){
+  document.getElementById('ppChequeNoGroup').style.display = (val('ppMode') === 'Cheque') ? '' : 'none';
+  if (val('ppMode') !== 'Cheque') document.getElementById('ppChequeNo').value = '';
+}
+
+function closePayPartyModal(){ document.getElementById('payPartyModalOverlay').classList.remove('show'); }
+
+function recalcPartyAllocation(){
+  const amount = Number(val('ppAmount')) || 0;
+  const unpaidBills = APP.bills
+    .filter(b => b.party === APP.activeParty && Number(b.balanceAmount) > 0)
+    .sort((a,b) => new Date(a.billDate) - new Date(b.billDate));
+  let remaining = amount;
+  const allocations = [];
+  unpaidBills.forEach(b => {
+  if (remaining <= 0) return;
+  const bal = Number(b.balanceAmount) || 0;
+  const take = Math.min(bal, remaining);
+  if (take > 0) { allocations.push({ billId: b.id, billNo: b.billNo, billDate: b.billDate, dueDate: b.dueDate, balance: bal, amount: take }); remaining -= take; }
+});
+APP.ppAllocations = allocations;
+const area = document.getElementById('ppAllocationArea');
+area.innerHTML = !allocations.length
+  ? '<div style="font-size:0.85rem;color:var(--text-2);">Enter an amount to see the bill-wise allocation.</div>'
+  : '<div class="table-wrap"><table><thead><tr><th>Bill No</th><th>Bill Date</th><th>Due Date</th><th>Balance</th><th>Amount Now</th></tr></thead><tbody>' +
+    allocations.map(a => `
+      <tr><td>${escapeHtml(a.billNo)}</td><td>${escapeHtml(a.billDate)}</td><td>${escapeHtml(a.dueDate)}</td><td>₹${a.balance.toLocaleString('en-IN')}</td><td>₹${a.amount.toLocaleString('en-IN')}</td></tr>`).join('') +
+    '</tbody></table></div>';
+  APP.ppLeftover = Math.max(0, remaining);
+  document.getElementById('ppLeftoverNote').textContent = APP.ppLeftover > 0
+    ? `₹${APP.ppLeftover.toLocaleString('en-IN')} left over after clearing all bills — will be saved as ${APP.activeParty}'s credit balance.`
+    : '';
+}
+
+function savePartyPayment(){
+  if (!APP.ppAllocations.length && !(APP.ppLeftover > 0)) return alert('Enter an amount first.');
+  const sharedMode = val('ppMode');
+  const sharedRef = val('ppRefNo');
+  const sharedChequeNo = sharedMode === 'Cheque' ? val('ppChequeNo') : '';
+  const allocations = APP.ppAllocations.map(a => ({
+    billId: a.billId, amount: a.amount,
+    mode: sharedMode,
+    refNo: sharedRef,
+    chequeNo: sharedChequeNo
+  }));
+  const payload = {
+    party: APP.activeParty,
+    creditUsed: APP.ppCreditUsed || 0, paymentDate: val('ppDate'),
+    allocations, leftover: APP.ppLeftover, enteredBy: APP.user.id
+  };
+  setBtnLoading('ppSaveBtn', true, 'Save');
+  google.script.run.withSuccessHandler(res=>{
+    setBtnLoading('ppSaveBtn', false);
+    if (!res || !res.ok) return alert((res && res.error) || 'No response from server');
+    closePayPartyModal();
+    loadBills(); loadConfig();
+  }).withFailureHandler(err=>{
+    setBtnLoading('ppSaveBtn', false);
+    alert(err.message);
+  }).api('payPartyBulk', payload);
+}
+
+function saveFollowup(){
+  if (!val('fuOutcome')) return alert('Please select a Call Outcome.');
+  const payload = {
+    billId: APP.activeBillId, outcome: val('fuOutcome'), plannedDate: val('fuPlanned'), actualDate: val('fuActual'), remarks: val('fuRemarks'),
+    nextFollowupDate: val('fuNext'), enteredBy: APP.user.id
+  };
+  setBtnLoading('fuSaveBtn', true, 'Save');
+  google.script.run.withSuccessHandler(res=>{
+    setBtnLoading('fuSaveBtn', false);
+    if (!res || !res.ok) return alert((res && res.error) || 'No response from server');
+    APP.followups.push({ id: res.data.id, ...payload, timestamp: new Date().toISOString() });
+    closeFuModal(); resetFuForm(); loadFollowups();
+  }).withFailureHandler(err=>{
+    setBtnLoading('fuSaveBtn', false);
+    alert(err.message);
+  }).api('addFollowupLog', payload);
+}
+
+function downloadCSV(filename, headers, rows){
+  if (!rows.length) return alert('Nothing to export.');
+  const esc = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCurrent(){
+  const page = (document.querySelector('.page.active') || {}).id || '';
+  const stamp = todayStr();
+  const billHdr = ['Party','Bill No','Bill Date','Amount','Balance','Due Date','Status','Overdue Days','Ageing','Remarks'];
+  const billRow = b => [b.party, b.billNo, fmtDate(b.billDate), Number(b.billAmount) || 0, Number(b.balanceAmount) || 0,
+    fmtDate(b.dueDate), getDisplayStatus(b), getOverdueDays(b), getAgeingBucket(b), b.notes || ''];
+
+  if (page === 'page-dashboard')
+    return downloadCSV(`Dashboard_Bills_${stamp}.csv`, billHdr, getDashFilteredBills().map(billRow));
+
+  if (page === 'page-bills')
+    return downloadCSV(`Bill_Wise_${stamp}.csv`, billHdr, (APP.billsFiltered || APP.bills).map(billRow));
+
+  if (page === 'page-parties')
+    return downloadCSV(`Party_Wise_${stamp}.csv`,
+      ['Party','Bills','Billed','Received','Balance','Credit','Due Date','Status','Overdue Days','Oldest Overdue Days','Last Receipt'],
+      (APP.partiesFiltered || computePartySummary()).map(m => [m.party, m.bills, m.billed, m.paid, m.balance, m.credit || 0,
+        fmtDate(m.earliestDue), m.displayStatus, m.overdueDays, m.oldestOverdueDays || '', m.lastReceiptDate ? fmtDate(m.lastReceiptDate) : '']));
+
+  if (page === 'page-followups')
+    return downloadCSV(`Call_Logs_${stamp}.csv`,
+      ['Party','Mobile','Last Outcome','Outcome Date','Status','Overdue Days','Next Follow-up'],
+      (APP.fuFiltered || computeFollowupQueue()).map(q => [q.party, q.mobile, q.lastOutcome, fmtDate(q.outcomeDate),
+        q.status, q.overdueDays, fmtDate(q.nextFollowupDate)]));
+}
+
+function val(id){ return document.getElementById(id).value; }
+
+function setBtnLoading(btnId, loading, label){
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  if (loading){
+    btn.dataset.label = btn.dataset.label || label || btn.textContent;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-spinner-inline"></span> Saving...';
+  } else {
+    btn.disabled = false;
+    btn.textContent = btn.dataset.label || label || 'Save';
+  }
+}
+</script>
+</body>
+</html>
