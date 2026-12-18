@@ -1,10 +1,3 @@
-<!DOCTYPE html>
-<html>
-<head>
-<base target="_top">
-<meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg-deep:#b2d5e5; --bg-mid:#c4dff0; --bg-card:#f0f7fb; --bg-card2:#e4f2fb;
@@ -21,7 +14,7 @@
   --shadow:0 8px 32px rgba(26,74,110,.14); --shadow-soft:0 4px 20px rgba(26,74,110,.10);
   --shadow-lg:0 24px 70px rgba(26,74,110,.22); --shadow-glow:0 8px 32px rgba(26,74,110,.22);
   --shadow-inset:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(26,74,110,.05),inset 1px 0 1px rgba(255,255,255,.55),inset -1px 0 1px rgba(255,255,255,.55);
-  --blur:28px; --blur-strong:40px; --radius:0; --radius-sm:14px; --radius-xs:10px;
+  --blur:28px; --blur-strong:40px; --radius:0; --radius-sm:0; --radius-xs:0;
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter',system-ui,sans-serif;
   --font-head:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
   --ease:cubic-bezier(.25,.46,.45,.94); --ease-bounce:cubic-bezier(.34,1.56,.64,1); --ease-spring:cubic-bezier(.175,.885,.32,1.275);
@@ -38,25 +31,25 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 }
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(15,23,42,.18);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb{background:rgba(15,23,42,.18);border-radius:0;border:2px solid transparent;background-clip:padding-box}
 
 /* LOGIN */
 #loginScreen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .login-wrap{position:relative;z-index:1;width:100%;max-width:460px;padding:24px}
 .login-logo{text-align:center;margin-bottom:30px}
 .login-logo .brand{font-family:var(--font-head);font-size:2.6rem;font-weight:800;background:var(--grad-prime);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
-.login-logo .sub{font-size:.74rem;color:var(--text-3);letter-spacing:3px;text-transform:uppercase;margin-top:6px;font-weight:600}
-.login-card{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);-webkit-backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:28px;padding:48px 44px;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative;overflow:hidden}
-.login-card::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
+.login-logo .sub{font-size:1.1rem;color:var(--text-3);letter-spacing:3px;text-transform:uppercase;margin-top:6px;font-weight:600}
+.login-card{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);-webkit-backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:0;padding:48px 44px;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative;overflow:hidden}
+.login-card::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;border-radius:0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
 .login-card h2{font-family:var(--font-head);font-size:1.7rem;font-weight:700;color:var(--text-1);margin-bottom:6px;letter-spacing:-.02em}
-.login-card .role-hint{font-size:.85rem;color:var(--text-3);margin-bottom:24px}
+.login-card .role-hint{font-size:1.1rem;color:var(--text-3);margin-bottom:24px}
 .form-group{margin-bottom:18px}
-.form-group label{display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase}
-.form-group input,.form-group select{width:100%;background:rgba(255,255,255,.6);border:1px solid rgba(15,23,42,.1);border-radius:var(--radius-sm);padding:14px 16px;color:var(--text-1);font-family:var(--font);font-size:.95rem;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
+.form-group label{display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase}
+.form-group input,.form-group select{width:100%;background:rgba(255,255,255,.6);border:1px solid rgba(15,23,42,.1);border-radius:0;padding:14px 16px;color:var(--text-1);font-family:var(--font);font-size:1.1rem;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
 .form-group input:focus,.form-group select:focus{border-color:var(--accent);background:rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(26,74,110,.12)}
-.btn-primary{width:100%;padding:15px;background:var(--grad-prime);border:none;border-radius:var(--radius-sm);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.4)}
+.btn-primary{width:100%;padding:15px;background:var(--grad-prime);border:none;border-radius:0;color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.4)}
 .btn-primary:hover{transform:translateY(-2px)}
-.login-error{margin-top:12px;padding:12px 16px;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);border-radius:var(--radius-sm);font-size:.85rem;color:#a01f13;display:none}
+.login-error{margin-top:12px;padding:12px 16px;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);border-radius:0;font-size:1.1rem;color:#a01f13;display:none}
 .login-error.show{display:block}
 .btn-primary:disabled{opacity:.7;cursor:not-allowed}
 .btn-spinner-inline{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:btnSpinInline .7s linear infinite;vertical-align:middle;margin-right:6px}
@@ -64,63 +57,63 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 /* SHELL */
 #appShell{display:none;min-height:100vh}
-.sidebar{position:fixed;top:14px;left:14px;bottom:14px;width:248px;background:rgba(240,246,252,.96);border:1px solid var(--glass-border);border-radius:0;z-index:100;overflow-y:auto;overflow-x:hidden;box-shadow:var(--shadow-lg),var(--shadow-inset);display:flex;flex-direction:column}
+.sidebar{position:fixed;top:4px;left:4px;bottom:4px;width:248px;background:rgba(240,246,252,.96);border:1px solid var(--glass-border);border-radius:0;z-index:100;overflow-y:auto;overflow-x:hidden;box-shadow:var(--shadow-lg),var(--shadow-inset);display:flex;flex-direction:column}
 .sb-brand{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.15)}
 .sb-brand .sb-company{font-family:var(--font-head);font-size:1.4rem;font-weight:800;background:var(--grad-prime);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
-.sb-brand .sb-tagline{font-size:.66rem;color:var(--text-3);letter-spacing:1.5px;margin-top:3px;font-weight:500}
-.sb-user{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:12px;background:rgba(26,74,110,.07);border:1px solid rgba(26,74,110,.14);border-radius:16px}
-.sb-avatar{width:38px;height:38px;border-radius:50%;background:var(--grad-prime);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(26,74,110,.28)}
-.sb-user-info .sb-uname{font-size:.9rem;font-weight:700;color:var(--text-1)}
-.sb-user-info .sb-urole{font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-top:1px}
+.sb-brand .sb-tagline{font-size:1.1rem;color:var(--text-3);letter-spacing:1.5px;margin-top:3px;font-weight:500}
+.sb-user{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:12px;background:rgba(26,74,110,.07);border:1px solid rgba(26,74,110,.14);border-radius:0}
+.sb-avatar{width:38px;height:38px;border-radius:50%;background:var(--grad-prime);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(26,74,110,.28)}
+.sb-user-info .sb-uname{font-size:1.1rem;font-weight:700;color:var(--text-1)}
+.sb-user-info .sb-urole{font-size:1.1rem;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-top:1px}
 .sb-nav{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;color:var(--text-2);font-size:1.05rem;font-weight:500;position:relative;transition:background .12s ease,color .12s ease}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:0;cursor:pointer;color:var(--text-2);font-size:1.1rem;font-weight:500;position:relative;transition:background .12s ease,color .12s ease}
 .nav-item:hover{background:rgba(26,74,110,.08);color:var(--text-1)}
 .nav-item.active{background:linear-gradient(135deg,rgba(26,74,110,.14),rgba(42,100,150,.09));color:var(--accent);font-weight:600}
-.nav-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
-.sb-signout{margin:12px;padding:12px 16px;background:rgba(255,69,58,.06);border:1px solid rgba(255,69,58,.14);border-radius:14px;color:var(--accent3);font-size:.86rem;font-weight:600;cursor:pointer;text-align:center}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--accent);border-radius:0}
+.sb-signout{margin:12px;padding:12px 16px;background:rgba(255,69,58,.06);border:1px solid rgba(255,69,58,.14);border-radius:0;color:var(--accent3);font-size:1.1rem;font-weight:600;cursor:pointer;text-align:center}
 .sb-signout:hover{background:rgba(255,69,58,.12)}
-.topbar{position:fixed;top:14px;left:278px;right:14px;height:60px;background:#f0f7fb;border:1px solid var(--glass-border);border-radius:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:99;box-shadow:var(--shadow-soft),var(--shadow-inset)}
+.topbar{position:fixed;top:4px;left:260px;right:4px;min-height:60px;background:#f0f7fb;border:1px solid var(--glass-border);border-radius:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:99;box-shadow:var(--shadow-soft),var(--shadow-inset)}
 .topbar-title{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--text-1);letter-spacing:-.02em}
-.main{margin-left:278px;padding-top:88px;padding-left:18px;padding-right:18px;min-height:100vh}
+.main{margin-left:260px;padding-top:76px;padding-left:8px;padding-right:8px;min-height:100vh}
 .page{display:none}
 .page.active{display:block;animation:pageIn .26s var(--ease) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 /* GLASS CARD */
-.glass-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-soft),var(--shadow-inset);margin-bottom:18px}
-.btn-table-action,.btn-table-secondary{white-space:nowrap;padding:6px 10px;font-size:.86rem}
-tbody td[style*="font-size:.8rem"]{font-size:.95rem !important}
-th[style*="font-size:.72rem"]{font-size:.85rem !important}
+.glass-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:12px;box-shadow:var(--shadow-soft),var(--shadow-inset);margin-bottom:8px}
+.btn-table-action,.btn-table-secondary{white-space:nowrap;padding:6px 10px;font-size:1.1rem}
+tbody td[style*="font-size:1.1rem"]{font-size:1.1rem !important}
+th[style*="font-size:1.1rem"]{font-size:1.1rem !important}
 .btn-table-secondary + .btn-table-secondary{position:relative;margin-left:6px}
 .btn-table-secondary + .btn-table-secondary::before{content:'';position:absolute;left:-8px;top:0;bottom:0;width:1.5px;background:#000}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}
-.kpi-card{position:relative;background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-soft),var(--shadow-inset);overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px}
+.kpi-card{position:relative;background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:12px;box-shadow:var(--shadow-soft),var(--shadow-inset);overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--kpi-accent, var(--grad-prime))}
 .kpi-card.kpi-blue{--kpi-accent:var(--grad-prime)}
 .kpi-card.kpi-gold{--kpi-accent:var(--grad-gold)}
 .kpi-card.kpi-red{--kpi-accent:var(--grad-red)}
 .kpi-card.kpi-green{--kpi-accent:var(--grad-green)}
-.kpi-icon{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;background:var(--kpi-accent, var(--grad-prime));box-shadow:0 6px 16px rgba(26,74,110,.22)}
+.kpi-icon{width:42px;height:42px;border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;background:var(--kpi-accent, var(--grad-prime));box-shadow:0 6px 16px rgba(26,74,110,.22)}
 .kpi-val{font-family:var(--font-head);font-size:2.1rem;font-weight:700;color:var(--text-1);letter-spacing:-.03em}
-.kpi-label{font-size:.9rem;color:var(--text-2);margin-top:5px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi-label{font-size:1.1rem;color:var(--text-2);margin-top:5px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
 .donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.donut-chart{width:150px;height:150px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-inset)}
-.donut-center{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow-soft)}
+.donut-chart{width:190px;height:190px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-inset)}
+.donut-center{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow-soft)}
 .donut-center .dc-val{font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--text-1)}
-.donut-center .dc-label{font-size:.75rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.donut-center .dc-label{font-size:1.1rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
 .donut-legend{display:flex;flex-direction:column;gap:12px;flex:1;min-width:140px}
-.donut-legend-row{display:grid;grid-template-columns:190px 1fr 120px;align-items:center;gap:14px;font-size:1rem;color:var(--text-2)}
+.donut-legend-row{display:grid;grid-template-columns:190px 1fr 150px;align-items:center;gap:14px;font-size:1.1rem;color:var(--text-2)}
 .donut-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
-.donut-bar-track{width:100%;height:8px;background:rgba(15,23,42,.07);border-radius:8px;overflow:hidden}
-.donut-bar-fill{height:100%;border-radius:8px;transition:width .5s var(--ease)}
+.donut-bar-track{width:100%;height:8px;background:rgba(15,23,42,.07);border-radius:0;overflow:hidden}
+.donut-bar-fill{height:100%;border-radius:0;transition:width .5s var(--ease)}
 
 /* TABLE */
-.table-wrap{overflow-x:auto;border-radius:var(--radius)}
-.table-scroll{max-height:max(320px, calc(100vh / 0.9 - 300px));overflow-y:auto}
-#page-followups .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 440px))}
-body.filters-hidden .filter-panel{display:none}
-body.filters-hidden .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 110px))}
-body.filters-hidden #page-followups .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 250px))}
+.table-wrap{overflow-x:auto;border-radius:0}
+.table-scroll{max-height:max(320px, calc(100vh / 0.9 - 215px));overflow-y:auto}
+#page-followups .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 355px))}
+.page.filters-hidden .filter-panel{display:none}
+.page.filters-hidden .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 95px))}
+#page-followups.filters-hidden .table-scroll{max-height:max(320px, calc(100vh / 0.9 - 235px))}
 #billsPagination,#partiesPagination,#fuPagination{display:none !important}
 /* #billsPagination > :not(:first-child),
 #partiesPagination > :not(:first-child),
@@ -129,97 +122,97 @@ body.filters-hidden #page-followups .table-scroll{max-height:max(320px, calc(100
 table{width:100%;border-collapse:separate;border-spacing:0}
 thead th:first-child,tbody td:first-child{border-left:1.5px solid #000}
 thead tr{background:rgba(26,74,110,.05)}
-thead th{padding:11px 12px;font-size:.86rem;color:var(--text-1);text-transform:uppercase;letter-spacing:.6px;font-weight:700;text-align:center;border-top:1.5px solid #000;border-right:1.5px solid #000;border-bottom:1.5px solid #000;white-space:normal}
+thead th{padding:11px 12px;font-size:1.1rem;color:var(--text-1);text-transform:uppercase;letter-spacing:.6px;font-weight:700;text-align:center;border-top:1.5px solid #000;border-right:1.5px solid #000;border-bottom:1.5px solid #000;white-space:normal}
 thead th.sortable{cursor:pointer;user-select:none}
 thead th.sortable:hover{color:var(--accent)}
-.sort-icon{font-size:.7rem;opacity:.6}
-.col-filter{width:100%;padding:6px 8px;font-size:.78rem;border-radius:8px;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.75);outline:none;font-weight:400;text-transform:none;letter-spacing:0}
-.filter-panel{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow-soft),var(--shadow-inset);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.filter-field label{display:block;font-size:.82rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
-.filter-field input,.filter-field select{width:100%;padding:8px 10px;font-size:.98rem;border-radius:var(--radius-xs);border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);outline:none}
+.sort-icon{font-size:1.1rem;opacity:.6}
+.col-filter{width:100%;padding:6px 8px;font-size:1.1rem;border-radius:0;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.75);outline:none;font-weight:400;text-transform:none;letter-spacing:0}
+.filter-panel{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:8px;margin-bottom:8px;box-shadow:var(--shadow-soft),var(--shadow-inset);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.filter-field label{display:block;font-size:1.1rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.filter-field input,.filter-field select{width:100%;padding:8px 10px;font-size:1.1rem;border-radius:0;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);outline:none}
 .filter-field.filter-clear{display:flex;align-items:flex-end}
 .info-chip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
-.info-chip{background:rgba(26,74,110,.06);border:1px solid rgba(26,74,110,.12);border-radius:var(--radius-sm);padding:10px 12px}
-.info-chip label{display:block;font-size:.62rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
-.info-chip .info-val{font-size:.92rem;font-weight:700;color:var(--text-1)}
-.history-item{padding:7px 0;border-bottom:1px solid rgba(15,23,42,.06);font-size:.82rem;color:var(--text-2)}
+.info-chip{background:rgba(26,74,110,.06);border:1px solid rgba(26,74,110,.12);border-radius:0;padding:10px 12px}
+.info-chip label{display:block;font-size:1.1rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.info-chip .info-val{font-size:1.1rem;font-weight:700;color:var(--text-1)}
+.history-item{padding:7px 0;border-bottom:1px solid rgba(15,23,42,.06);font-size:1.1rem;color:var(--text-2)}
 .history-item:last-child{border-bottom:none}
-.history-date{font-size:.68rem;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.history-date{font-size:1.1rem;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
 tbody tr{border-bottom:1px solid rgba(26,74,110,.08)}
 tbody tr:hover{background:rgba(26,74,110,.04)}
-tbody td{padding:8px 8px;font-size:1.02rem;color:var(--text-2);vertical-align:middle;text-align:center;border-right:1.5px solid #000;border-bottom:1.5px solid #000}
-thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:middle;text-align:center;border-right:1.5px solid #000;border-bottom:1.5px solid #000}
+tbody td{padding:8px 8px;font-size:1.1rem;color:var(--text-2);vertical-align:middle;text-align:center;border-right:1.5px solid #000;border-bottom:1.5px solid #000}
+thead th{padding:10px 8px;font-size:1.1rem;color:var(--text-2);vertical-align:middle;text-align:center;border-right:1.5px solid #000;border-bottom:1.5px solid #000}
 
 /* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:var(--radius-sm);font-size:.86rem;font-weight:600;cursor:pointer;border:none;letter-spacing:-.01em}
-.btn-sm{padding:8px 14px;font-size:.92rem;border-radius:var(--radius-xs)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:0;font-size:1.1rem;font-weight:600;cursor:pointer;border:none;letter-spacing:-.01em}
+.btn-sm{padding:8px 14px;font-size:1.1rem;border-radius:0}
 .btn-accent{background:var(--grad-prime);color:#fff;box-shadow:0 6px 18px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.35)}
 .btn-accent:hover{transform:translateY(-2px)}
 .btn-ghost{background:rgba(255,255,255,.5);border:1px solid var(--glass-border);color:var(--text-1);box-shadow:var(--shadow-inset)}
 .btn-ghost:hover{border-color:var(--border-glow);color:var(--accent)}
 
 /* ENHANCED BUTTON STYLES */
-.btn-table-action{background:linear-gradient(135deg,#2a6496,#1a4a6e);color:#fff;border:none;padding:6px 12px;border-radius:var(--radius-xs);font-size:.75rem;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(26,74,110,.25);transition:all .15s ease}
+.btn-table-action{background:linear-gradient(135deg,#2a6496,#1a4a6e);color:#fff;border:none;padding:6px 12px;border-radius:0;font-size:1.1rem;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(26,74,110,.25);transition:all .15s ease}
 .btn-table-action:hover{background:linear-gradient(135deg,#3a84c0,#2a6496);transform:translateY(-1px);box-shadow:0 4px 10px rgba(26,74,110,.35)}
-.btn-table-secondary{background:rgba(26,74,110,.08);color:var(--accent);border:1px solid rgba(26,74,110,.2);padding:6px 12px;border-radius:var(--radius-xs);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.btn-table-secondary{background:rgba(26,74,110,.08);color:var(--accent);border:1px solid rgba(26,74,110,.2);padding:6px 12px;border-radius:0;font-size:1.1rem;font-weight:600;cursor:pointer;transition:all .15s ease}
 .btn-table-secondary:hover{background:rgba(26,74,110,.15);border-color:var(--accent)}
 .outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.outcome-btn{padding:12px;border-radius:var(--radius-sm);border:1px solid rgba(26,74,110,.15);background:rgba(26,74,110,.06);color:var(--text-2);font-family:var(--font);font-size:.86rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.outcome-btn{padding:12px;border-radius:0;border:1px solid rgba(26,74,110,.15);background:rgba(26,74,110,.06);color:var(--text-2);font-family:var(--font);font-size:1.1rem;font-weight:600;cursor:pointer;transition:all .15s ease}
 .outcome-btn:hover{background:rgba(26,74,110,.12)}
 .outcome-btn.active{background:var(--grad-prime);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(26,74,110,.25)}
 @media(max-width:900px){.outcome-grid{grid-template-columns:repeat(2,1fr)}}
 :is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-header h3{font-size:1.45rem}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-body label{font-size:.9rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-body label{font-size:1.1rem !important}
 :is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 :is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip{padding:12px 14px}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip label{font-size:.78rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip label{font-size:1.1rem !important}
 :is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .info-chip .info-val{font-size:1.1rem}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) th{font-size:.85rem !important}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) td{font-size:.98rem !important}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) td div{font-size:.8rem !important}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .history-item{font-size:.98rem}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .history-date{font-size:.8rem}
-:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-body div[style*="font-size:.82rem"]{font-size:.95rem !important}
-:is(#viewModalOverlay,#partyViewModalOverlay) .modal-footer .btn{font-size:.98rem;padding:12px 24px}
-#fuModalOverlay .outcome-btn{font-size:1.02rem;padding:15px}
-#fuModalOverlay .form-group input{font-size:1.02rem}
-#fuModalOverlay .modal-footer .btn{font-size:.98rem;padding:12px 24px}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) th{font-size:1.1rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) td{font-size:1.1rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) td div{font-size:1.1rem !important}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .history-item{font-size:1.1rem}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .history-date{font-size:1.1rem}
+:is(#fuModalOverlay,#viewModalOverlay,#partyViewModalOverlay) .modal-body div[style*="font-size:1.1rem"]{font-size:1.1rem !important}
+:is(#viewModalOverlay,#partyViewModalOverlay) .modal-footer .btn{font-size:1.1rem;padding:12px 24px}
+#fuModalOverlay .outcome-btn{font-size:1.1rem;padding:15px}
+#fuModalOverlay .form-group input{font-size:1.1rem}
+#fuModalOverlay .modal-footer .btn{font-size:1.1rem;padding:12px 24px}
 
 /* DASHBOARD CHART & GRAPH STYLES */
-.dashboard-analytics{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px;align-items:start}
+.dashboard-analytics{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px;align-items:start}
 @media(max-width:900px){.dashboard-analytics{grid-template-columns:1fr}}
-.chart-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-soft),var(--shadow-inset)}
+.chart-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:8px;box-shadow:var(--shadow-soft),var(--shadow-inset)}
 .chart-title{font-size:1.1rem;font-weight:700;color:var(--text-1);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
 .progress-bar-group{margin-bottom:14px}
-.progress-label-row{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--text-2);margin-bottom:6px}
-.progress-track{width:100%;height:10px;background:rgba(26,74,110,.08);border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
-.progress-fill{height:100%;border-radius:10px;transition:width .6s var(--ease)}
+.progress-label-row{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.progress-track{width:100%;height:10px;background:rgba(26,74,110,.08);border-radius:0;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+.progress-fill{height:100%;border-radius:0;transition:width .6s var(--ease)}
 .fill-paid{background:var(--grad-green)}
 .fill-partial{background:var(--grad-prime)}
 .fill-pending{background:var(--grad-gold)}
 .fill-overdue{background:var(--grad-red)}
 
 /* BADGES */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:20px;font-size:.84rem;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:0;font-size:1.1rem;font-weight:700}
 .badge-gold{background:rgba(255,159,10,.14);color:#c93400;border:1px solid rgba(255,159,10,.28)}
 .badge-blue{background:rgba(26,74,110,.12);color:#0a84ff;border:1px solid rgba(26,74,110,.28)}
 .badge-green{background:rgba(48,209,88,.14);color:#248a3d;border:1px solid rgba(48,209,88,.28)}
 .badge-red{background:rgba(255,69,58,.12);color:#d70015;border:1px solid rgba(255,69,58,.28)}
-.bal-pill{display:inline-block;padding:4px 10px;border-radius:8px;font-weight:700;white-space:nowrap}
+.bal-pill{display:inline-block;padding:4px 10px;border-radius:0;font-weight:700;white-space:nowrap}
 .bal-due{background:rgba(192,57,43,.10);color:#c0392b;border:1px solid rgba(192,57,43,.25)}
 .bal-clear{background:rgba(26,138,74,.10);color:#1a8a4a;border:1px solid rgba(26,138,74,.25)}
 
 /* MODAL */
-.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.25);backdrop-filter:blur(6px) saturate(120%);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.25);backdrop-filter:blur(6px) saturate(120%);display:none;align-items:center;justify-content:center;padding:8px}
 .modal-overlay.show{display:flex}
-.modal{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:26px;width:100%;max-width:560px;max-height:95vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative}
+.modal{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:0;width:100%;max-width:none;max-height:92vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative}
 .modal-header{flex:0 0 auto;padding:22px 26px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(15,23,42,.07)}
 .modal-body{flex:1 1 auto;overflow-y:auto;padding:22px 26px}
 .modal-footer{flex:0 0 auto;padding:14px 26px 22px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid rgba(15,23,42,.07)}
 .modal-header h3{font-family:var(--font-head);font-size:1.15rem;color:var(--text-1);font-weight:700}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px}
 @media(min-width:901px){
-  #billModalOverlay .modal, #payModalOverlay .modal{max-width:640px}
+  #billModalOverlay .modal, #payModalOverlay .modal{max-width:none}
   #billModalOverlay .form-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:900px){
@@ -233,7 +226,7 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
   .topbar{transition:left .3s var(--ease)}
   .main{transition:margin-left .3s var(--ease)}
   body.sb-collapsed .sidebar{transform:translateX(-290px)}
-  body.sb-collapsed .topbar{left:14px}
+  body.sb-collapsed .topbar{left:4px}
   body.sb-collapsed .main{margin-left:0}
 }
 @media(max-width:900px){
@@ -244,6 +237,52 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
   #hamburgerBtn{display:inline-flex !important}
   #sidebarOverlay.show{z-index:150}
 }
+/* ===== VISUAL OVERRIDES ===== */
+/* 1. min font size for JS-generated inline styles */
+[style*="font-size:.6"],[style*="font-size:.7"],[style*="font-size:.8"],[style*="font-size:.9"],[style*="font-size:0.8"],[style*="font-size: .6"],[style*="font-size: .7"],[style*="font-size: .8"],[style*="font-size: .9"]{font-size:1.1rem !important}
+.badge,.bal-pill,.sort-icon,.col-filter,.btn,.btn-sm,.btn-table-action,.btn-table-secondary{font-size:1.1rem !important}
+/* 2. no rounded corners (circles stay) */
+*,*::before,*::after{border-radius:0 !important}
+.sb-avatar,.donut-chart,.donut-center,.donut-dot,.btn-spinner-inline{border-radius:50% !important}
+::-webkit-scrollbar-thumb{border-radius:0 !important}
+/* 3. table borders */
+table{border-collapse:separate !important;border-spacing:0 !important}
+.table-wrap{border:3px solid #0d2a3e;overflow:auto}
+.table-wrap:not(.table-scroll){max-height:70vh}
+th,td{border-left:0 !important;border-top:0 !important;border-right:2px solid #0d2a3e !important;border-bottom:2px solid #0d2a3e !important;text-align:center !important;vertical-align:middle !important}
+thead th{border-bottom:3px solid #0d2a3e !important}
+th:last-child,td:last-child{border-right:0 !important}
+/* 4. sticky headers (nested tables stay static) */
+thead th{position:sticky;top:0;z-index:5;background:#dcebf5 !important}
+td table thead th,td .table-wrap table thead th{position:static}
+td .table-wrap{border:0;max-height:none;overflow:visible}
+/* 7. modals */
+.modal{width:90% !important;max-width:none !important;max-height:92vh !important}
+.modal-body [id$="List"],.modal-body [id$="Orders"],.modal-body [id$="Journals"]{max-height:45vh}
+/* 8. donut legend */
+.donut-legend-row>:last-child{white-space:nowrap}
+.donut-center .dc-label{white-space:nowrap}
+.donut-wrap{gap:12px}
+.glass-card{margin-bottom:8px}
+@media(max-width:900px){
+  .topbar{position:sticky !important;top:0;height:auto !important;flex-wrap:wrap;gap:6px;padding:6px 8px}
+  .main{margin-left:0 !important;padding-top:8px !important;padding-left:8px;padding-right:8px}
+  .modal{width:96% !important}
+  .donut-chart{width:150px;height:150px}
+  .donut-center{width:104px;height:104px}
+  .donut-legend-row{grid-template-columns:1fr auto;gap:8px}
+  .donut-legend-row .donut-bar-track{grid-column:1/-1}
+  .main,.glass-card,.chart-card,.kpi-card{max-width:100%}
+}
+
+/* ===== SKELETON LOADING (CSS-only: shows while containers are empty) ===== */
+@keyframes skShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+#kpiRow:empty,#collectionKpiRow:empty,#fuKpiRow:empty,#statusBarChart:empty,#quickInsights:empty,.table-wrap:has(tbody:empty)::after{position:relative;overflow:hidden}
+#kpiRow:empty,#collectionKpiRow:empty,#fuKpiRow:empty{display:block;min-height:96px;background:repeating-linear-gradient(90deg,#d3e4ef 0 calc(25% - 8px),transparent calc(25% - 8px) 25%)}
+#statusBarChart:empty,#quickInsights:empty{display:block;min-height:190px;background:repeating-linear-gradient(180deg,#d3e4ef 0 24px,transparent 24px 44px)}
+#kpiRow:empty::after,#collectionKpiRow:empty::after,#fuKpiRow:empty::after,#statusBarChart:empty::after,#quickInsights:empty::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);background-size:200% 100%;animation:skShimmer 1.4s linear infinite}
+.table-wrap:has(tbody:empty)::after{content:'';display:block;height:240px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%) 0 0/200% 100%,repeating-linear-gradient(180deg,#d3e4ef 0 28px,transparent 28px 48px);animation:skShimmer 1.4s linear infinite}
+.table-wrap:has(tbody:empty) tbody{display:none}
 </style>
 </head>
 <body>
@@ -302,13 +341,13 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
     </div>
     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
       <div id="dashHeaderFilters" style="display:flex; align-items:center; gap:6px;">
-        <input type="text" id="dashGlobalSearch" placeholder="Search..." oninput="handleDashFilter()" style="padding:6px 10px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.76rem; width:110px;">
-        <input list="partiesList" type="text" id="dfParty" placeholder="Party" oninput="handleDashFilter()" style="padding:6px 10px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.76rem; width:90px;">
-        <input type="date" id="dfDueFrom" title="Due Date From" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.72rem; width:118px;">
-        <input type="date" id="dfDueTo" title="Due Date To" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.72rem; width:118px;">
-        <button class="btn btn-sm btn-ghost" style="padding:6px 10px; font-size:.72rem;" onclick="clearDashFilters()">Clear</button>
+        <input type="text" id="dashGlobalSearch" placeholder="Search..." oninput="handleDashFilter()" style="padding:6px 10px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:110px;">
+        <input list="partiesList" type="text" id="dfParty" placeholder="Party" oninput="handleDashFilter()" style="padding:6px 10px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:90px;">
+        <input type="date" id="dfDueFrom" title="Due Date From" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:118px;">
+        <input type="date" id="dfDueTo" title="Due Date To" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:118px;">
+        <button class="btn btn-sm btn-ghost" style="padding:6px 10px; font-size:1.1rem;" onclick="clearDashFilters()">Clear</button>
       </div>
-      <button class="btn btn-sm btn-ghost" id="filterToggleBtn" onclick="toggleFilters()">⏷ Hide Filters</button>
+      <button class="btn btn-sm btn-ghost" id="filterToggleBtn" onclick="toggleFilters()" style="display:none">⏷ Hide Filters</button>
       <button class="btn btn-sm btn-ghost" id="exportBtn" onclick="exportCurrent()">⤓ Export</button>
       <button class="btn btn-sm btn-ghost" id="refreshBtn" onclick="refreshAll()">⟳ Refresh</button>
     </div>
@@ -329,7 +368,7 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
         </div>
         <div class="chart-card">
           <div class="chart-title">Quick Health Insights</div>
-          <div id="quickInsights" style="font-size:1.02rem; color:var(--text-2); display:flex; flex-direction:column; gap:14px;"></div>
+          <div id="quickInsights" style="font-size:1.1rem; color:var(--text-2); display:flex; flex-direction:column; gap:14px;"></div>
         </div>
       </div>
 
@@ -413,7 +452,7 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
             <tbody></tbody>
           </table>
         </div>
-        <div id="billsPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
+        <div id="billsPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:1.1rem; color:var(--text-2);"></div>
       </div>
     </div>
 
@@ -449,7 +488,7 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
             <tbody></tbody>
           </table>
         </div>
-        <div id="fuPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
+        <div id="fuPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:1.1rem; color:var(--text-2);"></div>
       </div>
     </div>
 
@@ -494,7 +533,7 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
             <tbody></tbody>
           </table>
         </div>
-        <div id="partiesPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
+        <div id="partiesPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:1.1rem; color:var(--text-2);"></div>
       </div>
     </div>
   </div>
@@ -502,7 +541,7 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
 
 <!-- PAY PARTY MODAL -->
 <div class="modal-overlay" id="payPartyModalOverlay">
-  <div class="modal" style="max-width:680px; max-height:95vh;">
+  <div class="modal" style="max-width:none; max-height:92vh;">
     <div class="modal-header"><h3>Receive — <span id="ppPartyLabel"></span></h3></div>
     <div class="modal-body">
       <div class="form-grid">
@@ -521,12 +560,12 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
         <div class="form-group" id="ppChequeNoGroup" style="display:none;"><label>Cheque No.</label><input id="ppChequeNo" placeholder="Applied to all bills below"></div>
         <div class="form-group"><label>Reference No.</label><input id="ppRefNo" placeholder="Applied to all bills below"></div>
       </div>
-      <div id="ppCreditRow" style="display:none;margin-top:-6px;margin-bottom:14px;font-size:0.85rem;display:flex;align-items:center;gap:10px;">
+      <div id="ppCreditRow" style="display:none;margin-top:-6px;margin-bottom:14px;font-size:1.1rem;display:flex;align-items:center;gap:10px;">
           <span>Available Credit: ₹<span id="ppCreditAmt">0</span></span>
-          <button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="useCreditInPayParty()">Use</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:1.1rem;" onclick="useCreditInPayParty()">Use</button>
         </div>
       <div id="ppAllocationArea"></div>
-      <div id="ppLeftoverNote" style="margin-top:10px; font-size:0.85rem; color:var(--text-2);"></div>
+      <div id="ppLeftoverNote" style="margin-top:10px; font-size:1.1rem; color:var(--text-2);"></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closePayPartyModal()">Cancel</button>
@@ -578,9 +617,9 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
         <div class="form-group" id="pChequeNoGroup" style="display:none;"><label>Cheque No.</label><input id="pChequeNo"></div>
         <div class="form-group"><label>Reference No.</label><input id="pRef"></div>
       </div>
-      <div id="pCreditRow" style="display:none;margin-top:-6px;margin-bottom:14px;font-size:0.85rem;align-items:center;gap:10px;">
+      <div id="pCreditRow" style="display:none;margin-top:-6px;margin-bottom:14px;font-size:1.1rem;align-items:center;gap:10px;">
         <span>Available Credit: ₹<span id="pCreditAmt">0</span></span>
-        <button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="useCreditInPayment()">Use</button>
+        <button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:1.1rem;" onclick="useCreditInPayment()">Use</button>
       </div>
     </div>
     <div class="modal-footer">
@@ -592,25 +631,25 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
 
 <!-- VIEW COLLECTION LOGS MODAL -->
 <div class="modal-overlay" id="viewModalOverlay">
-  <div class="modal" style="max-width:1180px; max-height:95vh;">
+  <div class="modal" style="max-width:none; max-height:92vh;">
     <div class="modal-header"><h3>Collection Logs — <span id="viewBillLabel"></span></h3></div>
     <div class="modal-body">
       <div id="viewInfoGrid" class="info-chip-grid"></div>
       <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
+        <label style="display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
         <div id="viewLastOrders"></div>
       </div>
       <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
+        <label style="display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
         <div id="viewJournals"></div>
       </div>
       <div style="margin-bottom:12px;">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewHistoryList','viewHistoryArrow')"><span id="viewHistoryArrow">▸</span> Conversation History</label>
-        <div id="viewHistoryList" style="display:none; max-height:160px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewHistoryList','viewHistoryArrow')"><span id="viewHistoryArrow">▸</span> Conversation History</label>
+        <div id="viewHistoryList" style="display:none; max-height:45vh; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
       <div>
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewPaymentLogsList','viewPaymentArrow')"><span id="viewPaymentArrow">▸</span> Payment Logs</label>
-        <div id="viewPaymentLogsList" style="display:none; max-height:200px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewPaymentLogsList','viewPaymentArrow')"><span id="viewPaymentArrow">▸</span> Payment Logs</label>
+        <div id="viewPaymentLogsList" style="display:none; max-height:45vh; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -621,30 +660,30 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
 
 <!-- FOLLOWUP MODAL -->
 <div class="modal-overlay" id="fuModalOverlay">
-  <div class="modal" style="max-width:1180px; max-height:95vh;">
+  <div class="modal" style="max-width:none; max-height:92vh;">
     <div class="modal-header"><h3>Log Follow-up — <span id="fuPartyLabel"></span></h3></div>
     <div class="modal-body">
       <div id="fuInfoGrid" class="info-chip-grid"></div>
       <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
+        <label style="display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
         <div id="fuLastOrders"></div>
       </div>
       <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
+        <label style="display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
         <div id="fuJournals"></div>
       </div>
       <div style="margin-bottom:12px;">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('fuHistoryList','fuHistoryArrow')"><span id="fuHistoryArrow">▸</span> Conversation History</label>
-        <div id="fuHistoryList" style="display:none; max-height:160px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('fuHistoryList','fuHistoryArrow')"><span id="fuHistoryArrow">▸</span> Conversation History</label>
+        <div id="fuHistoryList" style="display:none; max-height:45vh; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
       <div style="margin-bottom:16px;">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('fuPaymentLogsList','fuPaymentArrow')"><span id="fuPaymentArrow">▸</span> Payment Logs</label>
-        <div id="fuPaymentLogsList" style="display:none; max-height:200px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('fuPaymentLogsList','fuPaymentArrow')"><span id="fuPaymentArrow">▸</span> Payment Logs</label>
+        <div id="fuPaymentLogsList" style="display:none; max-height:45vh; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
       <input type="hidden" id="fuPlanned">
       <input type="hidden" id="fuBillId">
       <input type="hidden" id="fuOutcome">
-      <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Call Outcome</label>
+      <label style="display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Call Outcome</label>
       <div class="outcome-grid" id="fuOutcomeGrid">
         <button type="button" class="outcome-btn" data-val="Order Placed" onclick="selectOutcome(this)">Order Placed</button>
         <button type="button" class="outcome-btn" data-val="Follow Up" onclick="selectOutcome(this)">Follow Up</button>
@@ -668,25 +707,29 @@ thead th{padding:10px 8px;font-size:.95rem;color:var(--text-2);vertical-align:mi
 
 <!-- PARTY VIEW MODAL -->
 <div class="modal-overlay" id="partyViewModalOverlay">
-  <div class="modal" style="max-width:1180px; max-height:95vh;">
+  <div class="modal" style="max-width:none; max-height:92vh;">
     <div class="modal-header"><h3>Party Overview — <span id="pvPartyLabel"></span></h3></div>
     <div class="modal-body">
       <div id="pvInfoGrid" class="info-chip-grid"></div>
       <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
+        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Due / Overdue Bills</label>
+        <div id="pvBills"></div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Last 3 Dispatched Orders</label>
         <div id="pvLastOrders"></div>
       </div>
       <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
+        <label style="display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;">Journal Entries</label>
         <div id="pvJournals"></div>
       </div>
       <div style="margin-bottom:12px;">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvHistoryList','pvHistoryArrow')"><span id="pvHistoryArrow">▸</span> All Conversations</label>
-        <div id="pvHistoryList" style="display:none; max-height:220px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvHistoryList','pvHistoryArrow')"><span id="pvHistoryArrow">▸</span> All Conversations</label>
+        <div id="pvHistoryList" style="display:none; max-height:45vh; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
       <div>
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvPaymentLogsList','pvPaymentArrow')"><span id="pvPaymentArrow">▸</span> All Payment Logs</label>
-        <div id="pvPaymentLogsList" style="display:none; max-height:220px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvPaymentLogsList','pvPaymentArrow')"><span id="pvPaymentArrow">▸</span> All Payment Logs</label>
+        <div id="pvPaymentLogsList" style="display:none; max-height:45vh; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -818,12 +861,22 @@ function showPage(name){
   const titles = { dashboard:'Dashboard', bills:'Bill Wise View', parties:'Party Wise View', followups:'Call Logs' };
   document.getElementById('pageTitle').textContent = titles[name] || (name.charAt(0).toUpperCase()+name.slice(1));
   document.getElementById('dashHeaderFilters').style.display = (name === 'dashboard') ? 'flex' : 'none';
+  syncFilterBtn();
   closeSidebar();
 }
 
 function toggleFilters(){
-  const hidden = document.body.classList.toggle('filters-hidden');
-  document.getElementById('filterToggleBtn').textContent = hidden ? '⏵ Show Filters' : '⏷ Hide Filters';
+  const pg = document.querySelector('.page.active');
+  if (!pg) return;
+  pg.classList.toggle('filters-hidden');
+  syncFilterBtn();
+}
+function syncFilterBtn(){
+  const pg = document.querySelector('.page.active');
+  const hidden = !!(pg && pg.classList.contains('filters-hidden'));
+  const btn = document.getElementById('filterToggleBtn');
+  btn.textContent = hidden ? '⏵ Show Filters' : '⏷ Hide Filters';
+  btn.style.display = (pg && pg.id === 'page-dashboard') ? 'none' : '';
 }
 
 function toggleSidebar(){
@@ -989,7 +1042,7 @@ function renderPartiesTable(){
 
   const tbody = document.querySelector('#partiesTable tbody');
   tbody.innerHTML = paginated.map(m => {
-    const expanded = !!APP.partiesExpanded[m.party];
+    const expanded = false;
     const partyBills = APP.bills.filter(b => b.party === m.party && getDisplayStatus(b) !== 'RECEIVED');
     const detailRow = expanded ? `
       <tr><td colspan="14" style="background:rgba(26,74,110,.04); padding:10px 14px;">
@@ -1027,7 +1080,7 @@ function renderPartiesTable(){
       </td></tr>` : '';
     return `
     <tr>
-      <td style="cursor:pointer;" onclick="toggleExpandParty('${escapeHtml(m.party)}')" title="${escapeHtml(m.remarks || '')}">${expanded?'▾':'▸'} ${escapeHtml(m.party)}</td>
+      <td style="cursor:pointer;" onclick="openPartyViewModal('${escapeHtml(m.party)}')" title="${escapeHtml(m.remarks || '')}">${escapeHtml(m.party)}</td>
       <td>${m.bills}</td>
       <td>₹${m.billed.toLocaleString('en-IN')}</td>
       <td>₹${m.paid.toLocaleString('en-IN')}</td>
@@ -1049,6 +1102,7 @@ function renderPartiesTable(){
       </td>
     </tr>${detailRow}`;
   }).join('');
+  if (!paginated.length) tbody.innerHTML = '<tr><td colspan="14" style="padding:24px;color:var(--text-3);">No records found</td></tr>';
 
   tbody.closest('.table-scroll').scrollTop = 0;
   document.getElementById('partiesPagination').innerHTML = `
@@ -1182,6 +1236,7 @@ function renderBillsTable(){
         </div>
       </td>
     </tr>`).join('');
+  if (!paginated.length) tbody.innerHTML = '<tr><td colspan="13" style="padding:24px;color:var(--text-3);">No records found</td></tr>';
 
   tbody.closest('.table-scroll').scrollTop = 0;
   // Render Pagination controls
@@ -1333,6 +1388,7 @@ function renderFollowupsTable(){
       <td><span class="badge ${displayBadgeClass(q.status)}">${q.status}${q.overdueDays !== '' ? ' · ' + q.overdueDays + 'd' : ''}</span></td>
       <td>${q.nextFollowupDate ? fmtDate(q.nextFollowupDate) : '—'}</td>
     </tr>`).join('');
+  if (!paginated.length) tbody.innerHTML = '<tr><td colspan="6" style="padding:24px;color:var(--text-3);">No records found</td></tr>';
 
   tbody.closest('.table-scroll').scrollTop = 0;
   document.getElementById('fuPagination').innerHTML = `
@@ -1916,6 +1972,16 @@ function openPartyViewModal(party){
     <div class="info-chip"><label>Balance</label><div class="info-val">₹${balance.toLocaleString('en-IN')}</div></div>
     <div class="info-chip"><label>Credit</label><div class="info-val">${credit ? '₹'+credit.toLocaleString('en-IN') : '—'}</div></div>
   `;
+
+  const dueBills = partyBills.filter(b => getDisplayStatus(b) !== 'RECEIVED');
+  document.getElementById('pvBills').innerHTML = dueBills.length
+    ? '<div class="table-wrap"><table><thead><tr><th>Bill No</th><th>Bill Date</th><th>Amount</th><th>Received</th><th>Balance</th><th>Due Date</th><th>Status</th><th>Overdue Days</th><th>Ageing</th><th>Action</th></tr></thead><tbody>' +
+      dueBills.map(b => {
+        const amt = Number(b.billAmount)||0, bal = Number(b.balanceAmount)||0;
+        const od = getOverdueDays(b);
+        return `<tr><td>${escapeHtml(b.billNo)}</td><td>${fmtDate(b.billDate)}</td><td>₹${amt.toLocaleString('en-IN')}</td><td>₹${(amt-bal).toLocaleString('en-IN')}</td><td>₹${bal.toLocaleString('en-IN')}</td><td>${fmtDate(b.dueDate)}</td><td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td><td>${od !== '' ? od + ' days' : '—'}</td><td>${escapeHtml(getAgeingBucket(b))}</td><td><button class="btn-table-secondary" onclick="closePartyViewModal();openViewModal('${b.id}')">View</button></td></tr>`;
+      }).join('') + '</tbody></table></div>'
+    : '<div style="font-size:.82rem;color:var(--text-3);">No due or overdue bills for this party.</div>';
 
   loadLastOrders('pvLastOrders', party);
   const logs = (APP.followups || []).filter(f => billIds.indexOf(f.billId) > -1).sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
